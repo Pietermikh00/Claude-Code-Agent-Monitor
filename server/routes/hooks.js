@@ -7,7 +7,24 @@ const { Router } = require("express");
 const { v4: uuidv4 } = require("uuid");
 const dbModule = require("../db");
 const { stmts, db } = dbModule;
-const { broadcast } = require("../websocket");
+const { broadcast: rawBroadcast } = require("../websocket");
+
+// Post-commit broadcast buffering. WebSocket messages sent from *inside* the
+// processEvent db.transaction can't be un-sent if a later statement throws and
+// better-sqlite3 rolls the write back — clients would then show phantom rows
+// that vanish on the next refetch. While a transaction is active we collect
+// broadcasts here and flush them only after a successful commit; on rollback
+// they're discarded. Outside a transaction (pendingBroadcasts === null) this is
+// a pass-through, so the ~40 existing broadcast() call sites are unchanged.
+let pendingBroadcasts = null;
+function broadcast(type, data) {
+  if (pendingBroadcasts) pendingBroadcasts.push([type, data]);
+  else rawBroadcast(type, data);
+}
+function flushBroadcasts(list) {
+  if (!list) return;
+  for (const [type, data] of list) rawBroadcast(type, data);
+}
 const TranscriptCache = require("../lib/transcript-cache");
 const { scanAndImportSubagents } = require("../../scripts/import-history");
 const { evaluateEvent } = require("../lib/alerts");
@@ -70,16 +87,25 @@ function recoverInterruptedSession(sessionId, fullSess, mainAgentId, reasonSuffi
 
   const label = fullSess?.name || `Session ${sessionId.slice(0, 8)}`;
   const summary = reasonSuffix ? `${label} - ${reasonSuffix}` : `${label} - interrupted by user`;
-  stmts.insertEvent.run(sessionId, mainAgentId, "Interrupted", null, summary, null);
+  const interruptedInfo = stmts.insertEvent.run(
+    sessionId,
+    mainAgentId,
+    "Interrupted",
+    null,
+    summary,
+    null
+  );
 
   broadcast("session_updated", stmts.getSession.get(sessionId));
   if (mainAgentId) broadcast("agent_updated", stmts.getAgent.get(mainAgentId));
   broadcast("new_event", {
+    id: interruptedInfo.lastInsertRowid,
     session_id: sessionId,
     agent_id: mainAgentId,
     event_type: "Interrupted",
     tool_name: null,
     summary,
+    data: null,
     created_at: ts,
   });
 }
@@ -633,25 +659,28 @@ const processEvent = db.transaction((hookType, data) => {
           broadcast("agent_created", stmts.getAgent.get(compactId));
 
           const compactSummary = `Context compacted - conversation history compressed (#${compaction.entries.indexOf(entry) + 1})`;
-          stmts.insertEvent.run(
+          const compactDataJson = JSON.stringify({
+            uuid: entry.uuid,
+            timestamp: ts,
+            compaction_number: compaction.entries.indexOf(entry) + 1,
+            total_compactions: compaction.count,
+          });
+          const compactInfo = stmts.insertEvent.run(
             sessionId,
             compactId,
             "Compaction",
             null,
             compactSummary,
-            JSON.stringify({
-              uuid: entry.uuid,
-              timestamp: ts,
-              compaction_number: compaction.entries.indexOf(entry) + 1,
-              total_compactions: compaction.count,
-            })
+            compactDataJson
           );
           broadcast("new_event", {
+            id: compactInfo.lastInsertRowid,
             session_id: sessionId,
             agent_id: compactId,
             event_type: "Compaction",
             tool_name: null,
             summary: compactSummary,
+            data: compactDataJson,
             created_at: ts,
           });
         }
@@ -693,20 +722,23 @@ const processEvent = db.transaction((hookType, data) => {
             .get(sessionId, `${apiErr.type}: ${apiErr.message}`);
           if (existing) continue;
 
-          stmts.insertEvent.run(
+          const apiErrDataJson = JSON.stringify(apiErr);
+          const apiErrInfo = stmts.insertEvent.run(
             sessionId,
             mainAgentId,
             "APIError",
             null,
             `${apiErr.type}: ${apiErr.message}`,
-            JSON.stringify(apiErr)
+            apiErrDataJson
           );
           broadcast("new_event", {
+            id: apiErrInfo.lastInsertRowid,
             session_id: sessionId,
             agent_id: mainAgentId,
             event_type: "APIError",
             tool_name: null,
             summary: `${apiErr.type}: ${apiErr.message}`,
+            data: apiErrDataJson,
             created_at: apiErr.timestamp || new Date().toISOString(),
           });
           newErrorRecorded = true;
@@ -772,20 +804,23 @@ const processEvent = db.transaction((hookType, data) => {
           if (existing) continue;
 
           const tdSummary = `Turn completed in ${(td.durationMs / 1000).toFixed(1)}s`;
-          stmts.insertEvent.run(
+          const tdDataJson = JSON.stringify({ durationMs: td.durationMs });
+          const tdInfo = stmts.insertEvent.run(
             sessionId,
             mainAgentId,
             "TurnDuration",
             null,
             tdSummary,
-            JSON.stringify({ durationMs: td.durationMs })
+            tdDataJson
           );
           broadcast("new_event", {
+            id: tdInfo.lastInsertRowid,
             session_id: sessionId,
             agent_id: mainAgentId,
             event_type: "TurnDuration",
             tool_name: null,
             summary: tdSummary,
+            data: tdDataJson,
             created_at: tdTs,
           });
         }
@@ -822,22 +857,25 @@ const processEvent = db.transaction((hookType, data) => {
   // Bump session updated_at on every event
   stmts.touchSession.run(sessionId);
 
-  stmts.insertEvent.run(
+  const eventDataJson = JSON.stringify(data);
+  const eventInfo = stmts.insertEvent.run(
     sessionId,
     agentId,
     eventType,
     toolName,
     summary,
-    JSON.stringify(data)
+    eventDataJson
     // created_at uses default
   );
 
   const event = {
+    id: eventInfo.lastInsertRowid,
     session_id: sessionId,
     agent_id: agentId,
     event_type: eventType,
     tool_name: toolName,
     summary,
+    data: eventDataJson,
     created_at: new Date().toISOString(),
   };
   broadcast("new_event", event);
@@ -852,12 +890,33 @@ router.post("/event", (req, res) => {
     });
   }
 
-  const result = processEvent(hook_type, data);
+  // Buffer broadcasts during the transaction; flush only after it commits, so a
+  // rollback can't leave clients showing rows that were never persisted.
+  const prevPending = pendingBroadcasts;
+  pendingBroadcasts = [];
+  let result;
+  let toFlush = null;
+  try {
+    result = processEvent(hook_type, data);
+    toFlush = pendingBroadcasts;
+  } catch (err) {
+    // Transaction rolled back — discard buffered broadcasts and fail cleanly
+    // instead of surfacing an unhandled 500 with events already on the wire.
+    pendingBroadcasts = prevPending;
+    return res.status(500).json({
+      error: { code: "EVENT_PROCESSING_FAILED", message: err.message || "failed to process event" },
+    });
+  }
+  pendingBroadcasts = prevPending;
+
   if (!result) {
+    // No session id: nothing was broadcast, nothing to flush.
     return res.status(400).json({
       error: { code: "MISSING_SESSION", message: "session_id is required in data" },
     });
   }
+
+  flushBroadcasts(toFlush);
 
   res.json({ ok: true, event: result });
 
@@ -904,6 +963,7 @@ router.post("/event", (req, res) => {
           // re-parent (created === 0) still changes the tree shape, so it
           // must trigger a refetch too.
           broadcast("new_event", {
+            // Synthetic refetch nudge — not a persisted events row, so no id.
             session_id: data.session_id,
             agent_id: null,
             event_type: "SubagentJsonlImported",
@@ -914,6 +974,7 @@ router.post("/event", (req, res) => {
                 : created > 0
                   ? `Imported ${created} subagent record(s) from JSONL`
                   : `Re-parented ${reparented} nested subagent(s)`,
+            data: null,
             created_at: new Date().toISOString(),
           });
         }
@@ -1133,20 +1194,23 @@ function watchdogCheck() {
           const summary = `${apiErr.type}: ${apiErr.message}`;
           if (existingSummaries.has(summary)) continue;
 
-          stmts.insertEvent.run(
+          const apiErrDataJson = JSON.stringify(apiErr);
+          const apiErrInfo = stmts.insertEvent.run(
             sess.id,
             mainAgentId,
             "APIError",
             null,
             summary,
-            JSON.stringify(apiErr)
+            apiErrDataJson
           );
           broadcast("new_event", {
+            id: apiErrInfo.lastInsertRowid,
             session_id: sess.id,
             agent_id: mainAgentId,
             event_type: "APIError",
             tool_name: null,
             summary,
+            data: apiErrDataJson,
             created_at: apiErr.timestamp || new Date().toISOString(),
           });
         }

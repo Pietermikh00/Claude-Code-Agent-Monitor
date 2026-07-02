@@ -148,6 +148,11 @@ export function Sessions() {
       if (msg.type === "run_status") {
         loadDashboardRuns();
       }
+      // Rows were deleted server-side (cleanup purge) or the store was wiped
+      // (clear-data). Refetch so open tabs don't keep showing gone sessions.
+      if (msg.type === "session_deleted" || msg.type === "data_cleared") {
+        load();
+      }
     });
   }, [load]);
 

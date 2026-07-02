@@ -16,6 +16,19 @@
 import React from "react";
 import { CodeBlock } from "./CodeBlock";
 
+/**
+ * Allow only safe link schemes. Conversation content includes tool output and
+ * file/web content the agent read — attacker-influenceable — so a `[text](url)`
+ * with a `javascript:` (or `data:`/`vbscript:`) URL would run arbitrary JS in
+ * the dashboard's own origin when clicked. Permit http(s), mailto, and in-page
+ * or relative refs; reject everything else.
+ */
+function isSafeHref(href: string): boolean {
+  const s = href.trim();
+  if (s.startsWith("#") || s.startsWith("/")) return true;
+  return /^(https?:|mailto:)/i.test(s);
+}
+
 type Block =
   | { kind: "code"; lang: string; code: string }
   | { kind: "heading"; level: number; text: string }
@@ -272,16 +285,21 @@ function renderInline(text: string, baseKey = ""): React.ReactNode[] {
     // Markdown link
     const linkM = rest.match(/^\[([^\]]+)\]\(([^)\s]+)(?:\s+"[^"]*")?\)/);
     if (linkM) {
-      push(
-        <a
-          href={linkM[2]!}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-violet-300 hover:text-violet-200 underline underline-offset-2 decoration-violet-400/40 hover:decoration-violet-300/70"
-        >
-          {renderInline(linkM[1]!, `${baseKey}-l${n}`)}
-        </a>
-      );
+      if (isSafeHref(linkM[2]!)) {
+        push(
+          <a
+            href={linkM[2]!}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-300 hover:text-violet-200 underline underline-offset-2 decoration-violet-400/40 hover:decoration-violet-300/70"
+          >
+            {renderInline(linkM[1]!, `${baseKey}-l${n}`)}
+          </a>
+        );
+      } else {
+        // Unsafe scheme (e.g. javascript:) — render the label as plain text.
+        push(renderInline(linkM[1]!, `${baseKey}-l${n}`));
+      }
       i += linkM[0].length;
       continue;
     }

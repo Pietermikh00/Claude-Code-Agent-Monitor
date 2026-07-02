@@ -8,7 +8,7 @@ const fs = require("fs");
 const path = require("path");
 const os = require("os");
 const { db, stmts, DB_PATH, DEFAULT_PRICING, applyIntroPricing } = require("../db");
-const { getConnectionCount } = require("../websocket");
+const { getConnectionCount, broadcast } = require("../websocket");
 const { transcriptCache } = require("./hooks");
 
 const router = Router();
@@ -138,6 +138,9 @@ router.post("/clear-data", (_req, res) => {
   // Webhook *targets* survive, like alert rules and pricing.
   db.prepare("DELETE FROM webhook_deliveries").run();
   db.pragma("foreign_keys = ON");
+  // Tell open tabs the store was wiped so they drop their cached lists instead
+  // of showing sessions/agents that no longer exist until a manual refresh.
+  broadcast("data_cleared", { at: new Date().toISOString() });
   res.json({ ok: true, cleared: counts });
 });
 
@@ -260,6 +263,9 @@ router.post("/cleanup", (req, res) => {
       db.prepare(
         "UPDATE agents SET status = 'completed', ended_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE session_id = ? AND status IN ('waiting','working')"
       ).run(row.id);
+      // Push the new status to open tabs so the card flips live.
+      const refreshed = stmts.getSession.get(row.id);
+      if (refreshed) broadcast("session_updated", refreshed);
     }
     result.abandoned = stale.length;
   }
@@ -286,6 +292,8 @@ router.post("/cleanup", (req, res) => {
       db.prepare(`DELETE FROM token_usage WHERE session_id IN (${placeholders})`).run(...ids);
       db.prepare(`DELETE FROM sessions WHERE id IN (${placeholders})`).run(...ids);
       result.purged_sessions = toDelete.length;
+      // Tell open tabs which sessions were removed so they drop those rows.
+      broadcast("session_deleted", { ids });
     }
   }
 

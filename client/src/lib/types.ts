@@ -409,7 +409,9 @@ export interface WSMessage {
     | "cc_config_changed"
     | "alert_triggered"
     | "alert_updated"
-    | "workflow_upserted";
+    | "workflow_upserted"
+    | "session_deleted"
+    | "data_cleared";
   data:
     | Session
     | Agent
@@ -421,8 +423,20 @@ export interface WSMessage {
     | RunInputAckPayload
     | CcConfigChangedPayload
     | AlertEvent
-    | WorkflowRun;
+    | WorkflowRun
+    | SessionDeletedPayload
+    | DataClearedPayload;
   timestamp: string;
+}
+
+/** Emitted when specific sessions are purged (cleanup) — clients drop these rows. */
+export interface SessionDeletedPayload {
+  ids: string[];
+}
+
+/** Emitted when the whole store is wiped (clear-data) — clients reset their lists. */
+export interface DataClearedPayload {
+  at: string;
 }
 
 // ── Session stats ──

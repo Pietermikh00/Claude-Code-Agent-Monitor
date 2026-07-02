@@ -21,6 +21,10 @@ process.env.DASHBOARD_DB_PATH = TEST_DB;
 process.env.WEBHOOK_MAX_ATTEMPTS = "2";
 process.env.WEBHOOK_RETRY_BASE_MS = "10";
 process.env.WEBHOOK_TIMEOUT_MS = "3000";
+// The delivery tests POST to a loopback mock receiver, which the SSRF guard now
+// blocks by default. That guard's documented opt-out (self-hosted targets on a
+// private IP) is exactly this scenario, so enable it for the suite.
+process.env.WEBHOOK_ALLOW_PRIVATE = "1";
 
 const { createApp, startServer } = require("../index");
 const { db, stmts } = require("../db");

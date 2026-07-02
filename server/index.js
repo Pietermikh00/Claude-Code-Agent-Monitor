@@ -42,6 +42,7 @@ const {
   isLoopbackHostname,
   corsOptions,
   hostGuard,
+  sameOriginGuard,
   tokenGuard,
   getDashboardToken,
 } = require("./lib/security");
@@ -73,6 +74,11 @@ function createApp() {
   app.use(hostGuard);
   app.use(express.json({ limit: "1mb" }));
   app.use("/api", tokenGuard);
+  // Anti-CSRF: refuse cross-origin browser requests to every API route. Closes
+  // the "simple request" bypass that lets any web page silently POST to
+  // loopback (e.g. /api/settings/clear-data). curl / the local hook handler
+  // carry no Origin and are unaffected. Previously only /api/run was guarded.
+  app.use("/api", sameOriginGuard);
 
   app.use("/api/sessions", sessionsRouter);
   app.use("/api/agents", agentsRouter);

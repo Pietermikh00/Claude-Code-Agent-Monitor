@@ -4,7 +4,7 @@
  */
 
 const { WebSocketServer } = require("ws");
-const { isHostAllowed, isWebSocketAuthorized } = require("./lib/security");
+const { isHostAllowed, isOriginAllowed, isWebSocketAuthorized } = require("./lib/security");
 
 let wss = null;
 
@@ -17,6 +17,12 @@ function initWebSocket(server) {
     maxPayload: 64 * 1024,
     verifyClient(info, done) {
       if (!isHostAllowed(info.req.headers.host)) return done(false, 403, "host not allowed");
+      // Origin check: a cross-origin page can open a WebSocket to loopback and
+      // (Host always matching) would otherwise silently receive every broadcast
+      // — a passive exfiltration channel for live prompts/tool I/O. Reject any
+      // browser Origin that isn't loopback/allowlisted. Non-browser clients send
+      // no Origin and are unaffected.
+      if (!isOriginAllowed(info.req.headers.origin)) return done(false, 403, "origin not allowed");
       if (!isWebSocketAuthorized(info.req)) return done(false, 401, "unauthorized");
       return done(true);
     },

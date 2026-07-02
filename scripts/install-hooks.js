@@ -108,13 +108,38 @@ function makeHookEntry(hookType) {
   return entry;
 }
 
+// The exact quoted handler path we embed, so matching keys off *our* installed
+// path — not a loose "hook-handler.js" substring that could misfire on an
+// unrelated user script (e.g. a backup dir literally named hook-handler.js).
+const HANDLER_TOKEN = `"${HOOK_HANDLER}"`;
+
+/** True when a single hook object (entry.hooks[i]) is our handler command. */
+function isOurCommand(h) {
+  return !!(h && typeof h.command === "string" && h.command.includes(HANDLER_TOKEN));
+}
+
 function isOurEntry(entry) {
   // Matches old format (entry.command) and new format (entry.hooks[].command)
-  if (entry.command && entry.command.includes("hook-handler.js")) return true;
+  if (entry.command && entry.command.includes(HANDLER_TOKEN)) return true;
   if (Array.isArray(entry.hooks)) {
-    return entry.hooks.some((h) => h.command && h.command.includes("hook-handler.js"));
+    return entry.hooks.some(isOurCommand);
   }
   return false;
+}
+
+/**
+ * Atomic settings write: serialize to a sibling temp file, then rename over the
+ * target. rename is atomic on the same filesystem, so a crash/kill/disk-full
+ * mid-write leaves the original ~/.claude/settings.json intact instead of
+ * truncated — critical because a corrupt settings.json breaks *every* Claude
+ * Code hook, not just this app's.
+ */
+function writeSettingsAtomic(settingsPath, settings) {
+  const dir = path.dirname(settingsPath);
+  fs.mkdirSync(dir, { recursive: true });
+  const tmp = path.join(dir, `.settings.json.tmp-${process.pid}`);
+  fs.writeFileSync(tmp, JSON.stringify(settings, null, 2) + "\n", "utf8");
+  fs.renameSync(tmp, settingsPath);
 }
 
 function installHooks(silent = false) {
@@ -145,21 +170,46 @@ function installHooks(silent = false) {
   for (const hookType of HOOK_TYPES) {
     if (!settings.hooks[hookType]) settings.hooks[hookType] = [];
 
-    const existing = settings.hooks[hookType].findIndex(isOurEntry);
-    const entry = makeHookEntry(hookType);
-
-    if (existing >= 0) {
-      settings.hooks[hookType][existing] = entry;
-      updated++;
-    } else {
-      settings.hooks[hookType].push(entry);
-      installed++;
+    // A hand-edited / half-migrated settings.json could have a non-array here.
+    // Don't crash and don't clobber it — skip this type, leaving it untouched.
+    if (!Array.isArray(settings.hooks[hookType])) {
+      if (!silent) {
+        console.warn(`Skipping ${hookType}: settings.hooks.${hookType} is not an array.`);
+      }
+      continue;
     }
+
+    const hadOurs = settings.hooks[hookType].some(isOurEntry);
+
+    // Strip only OUR command wherever it appears — never a whole matcher group,
+    // so a user command co-located with ours in the same group survives. Drop
+    // legacy top-level {command} entries of ours and any group left empty.
+    settings.hooks[hookType] = settings.hooks[hookType]
+      .filter((entry) => !(entry && entry.command && entry.command.includes(HANDLER_TOKEN)))
+      .map((entry) => {
+        if (entry && Array.isArray(entry.hooks)) {
+          return { ...entry, hooks: entry.hooks.filter((h) => !isOurCommand(h)) };
+        }
+        return entry;
+      })
+      .filter((entry) => !(entry && Array.isArray(entry.hooks) && entry.hooks.length === 0));
+
+    // Re-add our own dedicated entry.
+    settings.hooks[hookType].push(makeHookEntry(hookType));
+    if (hadOurs) updated++;
+    else installed++;
   }
 
-  const dir = path.dirname(SETTINGS_PATH);
-  fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(SETTINGS_PATH, JSON.stringify(settings, null, 2) + "\n", "utf8");
+  // Back up the last-known-good file (post-parse, so we never overwrite a good
+  // backup with a corrupt source), then write atomically.
+  try {
+    if (fs.existsSync(SETTINGS_PATH)) {
+      fs.copyFileSync(SETTINGS_PATH, `${SETTINGS_PATH}.ccam.bak`);
+    }
+  } catch {
+    /* backup is best-effort — never block the install on it */
+  }
+  writeSettingsAtomic(SETTINGS_PATH, settings);
 
   if (!silent) {
     console.log(`Hook handler: ${HOOK_HANDLER}`);

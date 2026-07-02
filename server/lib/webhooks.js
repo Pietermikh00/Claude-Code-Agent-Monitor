@@ -15,6 +15,7 @@
 
 const crypto = require("crypto");
 const { stmts } = require("../db");
+const { assertResolvedPublic } = require("./ssrf-guard");
 const {
   PROVIDERS,
   WEBHOOK_TYPES,
@@ -122,6 +123,14 @@ function sleep(ms) {
 }
 
 async function postOnce(url, body, headers) {
+  // SSRF guard at the moment of send: re-resolve the host and refuse private/
+  // loopback/link-local addresses, defeating DNS-rebinding past input-time
+  // validation. Returns a clean failure record rather than throwing.
+  try {
+    await assertResolvedPublic(url);
+  } catch (err) {
+    return { ok: false, status: 0, error: err.message || "blocked host", body: "" };
+  }
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   if (timer.unref) timer.unref();

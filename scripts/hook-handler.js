@@ -20,7 +20,19 @@
 
 const http = require("http");
 
+// Absolute last-resort nets: this process runs on EVERY Claude Code tool call,
+// and its whole contract is "never block/never throw." Any escaped error (a
+// broken pipe on stdin, a bad env port surfacing as an unhandled rejection)
+// must end as a clean exit 0, not a stack trace that stalls the tool call.
+process.on("uncaughtException", () => process.exit(0));
+process.on("unhandledRejection", () => process.exit(0));
+
 const hookType = process.argv[2] || "unknown";
+
+/** A valid TCP port: integer in 1..65535. */
+function isValidPort(p) {
+  return Number.isInteger(p) && p > 0 && p <= 65535;
+}
 
 /**
  * Resolve every live dashboard server's port via the discovery file. Falls
@@ -32,16 +44,32 @@ function resolvePorts() {
     return require("../server/lib/server-info").resolveAllDashboardPorts();
   } catch {
     const envPort = parseInt(process.env.CLAUDE_DASHBOARD_PORT || "", 10);
-    return [Number.isInteger(envPort) && envPort > 0 ? envPort : 4820];
+    return [isValidPort(envPort) ? envPort : 4820];
   }
 }
 
-const ports = resolvePorts();
+// Drop anything that isn't a usable port so a typo'd CLAUDE_DASHBOARD_PORT
+// (or a stale discovery entry) can't reach http.request and throw
+// ERR_SOCKET_BAD_PORT synchronously on every tool call.
+const ports = resolvePorts().filter(isValidPort);
 
 let input = "";
+// Cap buffered stdin: a pathological multi-MB tool payload shouldn't make this
+// short-lived hook do unbounded sync JSON work before the fire-and-forget send.
+const MAX_INPUT_BYTES = 8 * 1024 * 1024;
+let truncated = false;
 
 process.stdin.setEncoding("utf8");
-process.stdin.on("data", (chunk) => (input += chunk));
+process.stdin.on("data", (chunk) => {
+  if (truncated) return;
+  input += chunk;
+  if (input.length > MAX_INPUT_BYTES) {
+    input = input.slice(0, MAX_INPUT_BYTES);
+    truncated = true;
+  }
+});
+// A stdin error (broken pipe) must not become an uncaught exception; just exit.
+process.stdin.on("error", () => process.exit(0));
 process.stdin.on("end", () => {
   let parsedData;
   try {
@@ -71,32 +99,38 @@ process.stdin.on("end", () => {
           resolve();
         };
 
-        const req = http.request(
-          {
-            hostname: "127.0.0.1",
-            port,
-            path: "/api/hooks/event",
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              "Content-Length": contentLength,
+        try {
+          const req = http.request(
+            {
+              hostname: "127.0.0.1",
+              port,
+              path: "/api/hooks/event",
+              method: "POST",
+              headers: {
+                "Content-Type": "application/json",
+                "Content-Length": contentLength,
+              },
+              timeout: 2000,
             },
-            timeout: 2000,
-          },
-          // Drain any response so the socket closes cleanly if the server does
-          // reply before we exit. We never block on it.
-          (res) => res.resume()
-        );
+            // Drain any response so the socket closes cleanly if the server does
+            // reply before we exit. We never block on it.
+            (res) => res.resume()
+          );
 
-        req.on("error", done); // dead listener (ECONNREFUSED) — nothing to deliver
-        req.on("timeout", () => {
-          req.destroy();
+          req.on("error", done); // dead listener (ECONNREFUSED) — nothing to deliver
+          req.on("timeout", () => {
+            req.destroy();
+            done();
+          });
+          req.write(payload);
+          // The 'end' callback fires once the body is on the wire: delivery is
+          // done and the local server will process it on its own schedule.
+          req.end(done);
+        } catch {
+          // Any synchronous throw (e.g. a bad port slipping through) — treat as
+          // an undeliverable target and move on without crashing the hook.
           done();
-        });
-        req.write(payload);
-        // The 'end' callback fires once the body is on the wire: delivery is
-        // done and the local server will process it on its own schedule.
-        req.end(done);
+        }
       })
   );
 

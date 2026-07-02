@@ -52,12 +52,11 @@ function patchRun(args) {
   if (dashboardRuns) dashboardRuns.patchRun(args);
 }
 
-// Effectively uncapped — claude's terminal TUI doesn't gate concurrent
-// sessions, so we don't either. The number is high enough that a buggy
-// client still can't fork-bomb the host before someone notices, but low
-// enough that no human will ever hit it organically. Users who want a
-// real cap can set RUN_MAX_CONCURRENT.
-const MAX_CONCURRENT_DEFAULT = 10000;
+// Real bound on concurrent spawned `claude` processes. Previously 10000
+// ("effectively uncapped"), which contradicted the documented default of ~10
+// and let a buggy/hostile client fork-bomb the host. 20 is generous for local
+// use; power users can raise it explicitly via RUN_MAX_CONCURRENT.
+const MAX_CONCURRENT_DEFAULT = 20;
 const REAP_AFTER_MS = 5 * 60 * 1000; // keep handle for 5 min after exit
 const STDOUT_TAIL_BYTES = 4 * 1024;
 const STDERR_TAIL_BYTES = 4 * 1024;

@@ -13,6 +13,7 @@ const { Router } = require("express");
 const { v4: uuidv4 } = require("uuid");
 const { stmts } = require("../db");
 const { invalidateWebhookCache, normalizeTarget, sendTest } = require("../lib/webhooks");
+const { isBlockedLiteralHost } = require("../lib/ssrf-guard");
 const {
   PROVIDERS,
   WEBHOOK_TYPES,
@@ -114,6 +115,12 @@ function validateUrl(url, type) {
   const allowHttp = PROVIDERS[type]?.https === false;
   if (!allowHttp && u.protocol !== "https:") {
     return { ok: false, error: `${type} webhook URL must use https` };
+  }
+  // SSRF: refuse targets that point at loopback/link-local/private hosts (e.g.
+  // the cloud metadata endpoint). DNS names resolving to private IPs are caught
+  // again at delivery time. Operators can opt out with WEBHOOK_ALLOW_PRIVATE=1.
+  if (isBlockedLiteralHost(u.hostname)) {
+    return { ok: false, error: "url host is not allowed (private/loopback address)" };
   }
   return { ok: true, url: url.trim() };
 }

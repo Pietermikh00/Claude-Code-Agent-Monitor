@@ -12,7 +12,10 @@ const router = Router();
 
 router.get("/", (req, res) => {
   const rawLimit = parseInt(req.query.limit);
-  const limit = rawLimit > 0 ? rawLimit : 10000;
+  // Clamp the upper bound so `?limit=100000000` can't force a full-table
+  // scan/serialize that stalls the event loop for every other request.
+  const MAX_LIMIT = 10000;
+  const limit = rawLimit > 0 ? Math.min(rawLimit, MAX_LIMIT) : MAX_LIMIT;
   const offset = parseInt(req.query.offset) || 0;
   const status = req.query.status;
   const session_id = req.query.session_id;

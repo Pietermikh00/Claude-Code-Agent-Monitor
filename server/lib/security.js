@@ -95,6 +95,44 @@ function corsOptions() {
   };
 }
 
+/**
+ * True when a browser Origin/Referer is loopback (or an operator-allowlisted
+ * host). A missing value returns true: non-browser clients (curl, the local
+ * hook handler) send no Origin, and same-origin GET navigations may omit it.
+ */
+function isOriginAllowed(value) {
+  if (!value) return true;
+  try {
+    const u = new URL(value);
+    return isLoopbackHostname(u.hostname) || allowedHostnames().includes(u.hostname.toLowerCase());
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Express middleware: reject any request whose Origin (or, as a fallback,
+ * Referer) is a cross-origin browser context. This closes the "simple request"
+ * CSRF class — a bodyless cross-origin `fetch(url,{method:"POST"})` skips the
+ * CORS preflight, so `cors()` (which only gates *reading* the response) never
+ * blocks the side effect; but the browser still attaches an Origin header, and
+ * we refuse it here before the route runs. curl/hook-handler (no Origin) pass.
+ * Mounted globally so every mutating route is covered, not just /api/run.
+ */
+function sameOriginGuard(req, res, next) {
+  if (!isOriginAllowed(req.headers.origin)) {
+    return res
+      .status(403)
+      .json({ error: { code: "EBADORIGIN", message: "cross-origin requests are not allowed" } });
+  }
+  if (req.headers.origin === undefined && !isOriginAllowed(req.headers.referer)) {
+    return res
+      .status(403)
+      .json({ error: { code: "EBADORIGIN", message: "cross-origin requests are not allowed" } });
+  }
+  return next();
+}
+
 /** The configured auth token, or null when auth is disabled (the default). */
 function getDashboardToken() {
   const t = process.env.DASHBOARD_TOKEN;
@@ -168,6 +206,8 @@ module.exports = {
   isHostAllowed,
   hostGuard,
   corsOptions,
+  isOriginAllowed,
+  sameOriginGuard,
   getDashboardToken,
   tokenGuard,
   isWebSocketAuthorized,

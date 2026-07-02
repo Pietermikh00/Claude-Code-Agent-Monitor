@@ -64,6 +64,7 @@ import type {
   CostResult,
   TranscriptInfo,
   WorkflowRun,
+  SessionDeletedPayload,
 } from "../lib/types";
 import { WorkflowRunsPanel } from "../components/workflows/WorkflowRunsPanel";
 
@@ -450,6 +451,18 @@ export function SessionDetail() {
           eventsRefreshTimerRef.current = null;
           refreshEventsWithPagination();
         }, EVENTS_REFRESH_DEBOUNCE_MS);
+      }
+      // The session being viewed was purged, or the whole store was wiped —
+      // this page's data no longer exists, so leave instead of rendering a
+      // deleted session whose links now 404.
+      if (msg.type === "data_cleared") {
+        navigate("/sessions");
+      }
+      if (msg.type === "session_deleted") {
+        const ids = (msg.data as SessionDeletedPayload).ids;
+        if (id && Array.isArray(ids) && ids.includes(id)) {
+          navigate("/sessions");
+        }
       }
     });
     return () => {

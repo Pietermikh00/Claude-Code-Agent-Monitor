@@ -144,6 +144,12 @@ export function KanbanBoard() {
           debounceTimer = setTimeout(loadSessions, 300);
         }
       }
+      // Sessions purged (cleanup) or store wiped (clear-data): refetch the
+      // active view so deleted cards don't linger until manual refresh.
+      if (msg.type === "session_deleted" || msg.type === "data_cleared") {
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(view === "agents" ? loadAgents : loadSessions, 300);
+      }
     });
   }, [view, loadAgents, loadSessions]);
 
