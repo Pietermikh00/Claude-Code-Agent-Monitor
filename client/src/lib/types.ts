@@ -693,33 +693,37 @@ export interface WorkflowRunDetail {
   events: DashboardEvent[];
 }
 
+// Color roles per DESIGN.md → Color: `working` is the one accent-hued state
+// (the thing happening right now), `waiting` is warn, `completed` is
+// success, `error` is danger. The dot classes also carry the sanctioned
+// glow token so only the live state visibly "lights up".
 export const STATUS_CONFIG: Record<
   EffectiveAgentStatus,
   { labelKey: string; color: string; bg: string; dot: string }
 > = {
   working: {
     labelKey: "common:status.working",
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10 border-emerald-500/20",
-    dot: "bg-emerald-400",
+    color: "text-accent-400",
+    bg: "bg-accent-500/10 border-accent-500/20",
+    dot: "bg-accent-400 shadow-glow",
   },
   waiting: {
     labelKey: "common:status.waiting",
-    color: "text-yellow-400",
-    bg: "bg-yellow-500/10 border-yellow-500/20",
-    dot: "bg-yellow-400",
+    color: "text-warn-400",
+    bg: "bg-warn-500/10 border-warn-500/20",
+    dot: "bg-warn-400",
   },
   completed: {
     labelKey: "common:status.completed",
-    color: "text-violet-400",
-    bg: "bg-violet-500/10 border-violet-500/20",
-    dot: "bg-violet-400",
+    color: "text-success-400",
+    bg: "bg-success-500/10 border-success-500/20",
+    dot: "bg-success-400",
   },
   error: {
     labelKey: "common:status.error",
-    color: "text-red-400",
-    bg: "bg-red-500/10 border-red-500/20",
-    dot: "bg-red-400",
+    color: "text-danger-400",
+    bg: "bg-danger-500/10 border-danger-500/20",
+    dot: "bg-danger-400",
   },
 };
 
@@ -787,34 +791,34 @@ export const SESSION_STATUS_CONFIG: Record<
 > = {
   active: {
     labelKey: "common:status.active",
-    color: "text-emerald-400",
-    bg: "bg-emerald-500/10 border-emerald-500/20",
-    dot: "bg-emerald-400",
+    color: "text-accent-400",
+    bg: "bg-accent-500/10 border-accent-500/20",
+    dot: "bg-accent-400 shadow-glow",
   },
   waiting: {
     labelKey: "common:status.waiting",
-    color: "text-yellow-400",
-    bg: "bg-yellow-500/10 border-yellow-500/20",
-    dot: "bg-yellow-400",
+    color: "text-warn-400",
+    bg: "bg-warn-500/10 border-warn-500/20",
+    dot: "bg-warn-400",
   },
   completed: {
     labelKey: "common:status.completed",
-    color: "text-violet-400",
-    bg: "bg-violet-500/10 border-violet-500/20",
-    dot: "bg-violet-400",
+    color: "text-success-400",
+    bg: "bg-success-500/10 border-success-500/20",
+    dot: "bg-success-400",
   },
   error: {
     labelKey: "common:status.error",
-    color: "text-red-400",
-    bg: "bg-red-500/10 border-red-500/20",
-    dot: "bg-red-400",
+    color: "text-danger-400",
+    bg: "bg-danger-500/10 border-danger-500/20",
+    dot: "bg-danger-400",
   },
   abandoned: {
-    // Muted slate distinguishes "given up / faded out" from yellow Waiting
-    // (attention required).
+    // Neutral ink distinguishes "given up / faded out" from warn Waiting
+    // (attention required) — abandoned is the colorless, truly inert state.
     labelKey: "common:status.abandoned",
-    color: "text-slate-400",
-    bg: "bg-slate-500/10 border-slate-500/20",
-    dot: "bg-slate-400",
+    color: "text-gray-400",
+    bg: "bg-gray-500/10 border-gray-500/20",
+    dot: "bg-gray-400",
   },
 };

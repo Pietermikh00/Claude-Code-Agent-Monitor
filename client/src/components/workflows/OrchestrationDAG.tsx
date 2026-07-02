@@ -64,51 +64,57 @@ const BADGE_H = 14;
 // Layer labels are now computed via i18n inside the component
 
 const OUTCOME_COLORS: Record<string, { fill: string; stroke: string; text: string }> = {
-  completed: { fill: "#052e16", stroke: "#16a34a", text: "#4ade80" },
-  error: { fill: "#1f0808", stroke: "#dc2626", text: "#f87171" },
-  abandoned: { fill: "#1c1a04", stroke: "#ca8a04", text: "#facc15" },
+  completed: { fill: "#182f24", stroke: "#4c9470", text: "#82bfa1" },
+  error: { fill: "#361511", stroke: "#ab4236", text: "#d27970" },
+  abandoned: { fill: "#332b15", stroke: "#9f8841", text: "#c8b479" },
 };
 
-const KIND_GRADIENTS: Record<
+// Flat fills, not gradients (see DESIGN.md → "Never do"). Kept as a
+// single-color "stops" pair (both stops identical) so the existing <defs>
+// generation loop below doesn't need restructuring — each node kind still
+// resolves to one clean, flat, token-matched fill.
+const KIND_FILLS: Record<
   DAGNode["kind"],
   { id: string; stops: Array<{ offset: string; color: string }> }
 > = {
   session: {
     id: "grad-session",
     stops: [
-      { offset: "0%", color: "#312e81" },
-      { offset: "100%", color: "#4338ca" },
+      { offset: "0%", color: "#353f5a" },
+      { offset: "100%", color: "#353f5a" },
     ],
   },
   main: {
     id: "grad-main",
     stops: [
-      { offset: "0%", color: "#1e3a5f" },
-      { offset: "100%", color: "#1d4ed8" },
+      { offset: "0%", color: "#2c4b63" },
+      { offset: "100%", color: "#2c4b63" },
     ],
   },
   subagent: {
     id: "grad-subagent",
     stops: [
-      { offset: "0%", color: "#052e16" },
-      { offset: "100%", color: "#166534" },
+      { offset: "0%", color: "#315e47" },
+      { offset: "100%", color: "#315e47" },
     ],
   },
   nested: {
     id: "grad-nested",
     stops: [
-      { offset: "0%", color: "#134e4a" },
-      { offset: "100%", color: "#0f766e" },
+      { offset: "0%", color: "#2f605c" },
+      { offset: "100%", color: "#2f605c" },
     ],
   },
   outcome: {
     id: "grad-outcome",
     stops: [
-      { offset: "0%", color: "#1e1b4b" },
-      { offset: "100%", color: "#4338ca" },
+      { offset: "0%", color: "#282f43" },
+      { offset: "100%", color: "#282f43" },
     ],
   },
 };
+// Preserve the old export name used elsewhere in this file.
+const KIND_GRADIENTS = KIND_FILLS;
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 
@@ -127,7 +133,7 @@ function successRate(completed: number, total: number): string {
 }
 
 function outcomeColorSet(status: string) {
-  return OUTCOME_COLORS[status] ?? { fill: "#1a1a28", stroke: "#363650", text: "#9ca3af" };
+  return OUTCOME_COLORS[status] ?? { fill: "#1a1816", stroke: "#48443c", text: "#a29a8b" };
 }
 
 // ── Layout builder ────────────────────────────────────────────────────────────
@@ -490,7 +496,9 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
       }
     }
 
-    // Outcome-specific gradients
+    // Outcome fills — flat, not a gradient (see DESIGN.md → "Never do").
+    // Kept as a <linearGradient> with two identical stops so the fill:url(#…)
+    // references elsewhere in this file don't need to change.
     for (const [status, colors] of Object.entries(OUTCOME_COLORS)) {
       const grad = defs
         .append("linearGradient")
@@ -500,10 +508,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
         .attr("x2", "100%")
         .attr("y2", "0%");
       grad.append("stop").attr("offset", "0%").attr("stop-color", colors.fill);
-      grad
-        .append("stop")
-        .attr("offset", "100%")
-        .attr("stop-color", colors.stroke + "55");
+      grad.append("stop").attr("offset", "100%").attr("stop-color", colors.fill);
     }
 
     // Glow filter for selected node
@@ -546,7 +551,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
       .attr("x", (_, i) => layerXPositions[i] ?? 0)
       .attr("y", 22)
       .attr("text-anchor", "middle")
-      .attr("fill", "#6b7280")
+      .attr("fill", "#8f8576")
       .attr("font-size", "10px")
       .attr("font-weight", "500")
       .attr("letter-spacing", "0.08em")
@@ -564,7 +569,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
         .attr("y1", 32)
         .attr("x2", sepX)
         .attr("y2", svgHeight - PADDING_BOTTOM + 8)
-        .attr("stroke", "#1f1f30")
+        .attr("stroke", "#21201d")
         .attr("stroke-width", 1)
         .attr("stroke-dasharray", "4 4");
     }
@@ -600,7 +605,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
         .append("path")
         .attr("d", path)
         .attr("fill", "none")
-        .attr("stroke", "#6366f1")
+        .attr("stroke", "#6879a6")
         .attr("stroke-width", stroke + 2)
         .attr("stroke-opacity", isZero ? 0 : 0.08)
         .attr("filter", "url(#edge-glow)");
@@ -610,7 +615,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
         .append("path")
         .attr("d", path)
         .attr("fill", "none")
-        .attr("stroke", isZero ? "#2a2a3d" : "#4f46e5")
+        .attr("stroke", isZero ? "#302d27" : "#53638d")
         .attr("stroke-width", isZero ? 1 : stroke)
         .attr("stroke-opacity", isZero ? 0.3 : 0.55)
         .attr("stroke-linecap", "round");
@@ -657,7 +662,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
       .attr("height", (d) => d.height + 6)
       .attr("rx", NODE_RX + 3)
       .attr("fill", "none")
-      .attr("stroke", "#6366f1")
+      .attr("stroke", "#6879a6")
       .attr("stroke-width", 2)
       .attr("filter", "url(#glow)")
       .attr("opacity", 0.8);
@@ -676,7 +681,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
         return `url(#${KIND_GRADIENTS[d.kind].id})`;
       })
       .attr("stroke", (d) => {
-        if (d.id === selectedNode) return "#6366f1";
+        if (d.id === selectedNode) return "#6879a6";
         if (d.kind === "outcome" && d.meta?.status) {
           return outcomeColorSet(d.meta.status).stroke;
         }
@@ -697,7 +702,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
       })
       .attr("font-size", "11px")
       .attr("font-weight", "500")
-      .attr("font-family", "Inter, sans-serif")
+      .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
       .text((d) => d.label);
 
     // Count badge background
@@ -724,7 +729,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
       })
       .attr("font-size", "9px")
       .attr("font-weight", "600")
-      .attr("font-family", "Inter, sans-serif")
+      .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
       .text((d) => fmtCount(d.count));
 
     // Hide any stale tooltip when the chart re-renders so it cannot get stuck.
@@ -797,10 +802,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
           </div>
         ))}
         <div className="flex items-center gap-1.5 ml-2">
-          <span
-            className="inline-block h-[2px] w-8 rounded flex-shrink-0"
-            style={{ background: "linear-gradient(to right, #312e81, #4f46e5)" }}
-          />
+          <span className="inline-block h-[2px] w-8 rounded flex-shrink-0 bg-indigo-600" />
           <span className="text-[11px] text-gray-500">{t("orchestration.edgeWeight")}</span>
         </div>
       </div>
@@ -810,7 +812,7 @@ export function OrchestrationDAG({ data, onNodeClick, selectedNode }: Orchestrat
         ref={tipRef}
         role="tooltip"
         aria-hidden="true"
-        className="fixed z-50 px-3 py-2 bg-[#12121f] border border-[#2a2a4a] rounded-lg shadow-2xl pointer-events-none"
+        className="fixed z-50 px-3 py-2 bg-surface-2 border border-border-light rounded-lg shadow-2xl pointer-events-none"
         style={{
           display: "none",
           opacity: 0,
@@ -879,10 +881,10 @@ function buildDAGTooltipContent(el: HTMLDivElement, node: DAGNode, t: TFn) {
     row.style.cssText =
       "display:flex;justify-content:space-between;gap:16px;font-size:11px;line-height:1.6";
     const lbl = document.createElement("span");
-    lbl.style.color = "#64748b";
+    lbl.style.color = "#8f8576";
     lbl.textContent = label;
     const val = document.createElement("span");
-    val.style.cssText = "color:#cbd5e1;font-weight:500;font-variant-numeric:tabular-nums";
+    val.style.cssText = "color:#bab3a6;font-weight:500;font-variant-numeric:tabular-nums";
     val.textContent = value;
     row.appendChild(lbl);
     row.appendChild(val);
@@ -892,12 +894,12 @@ function buildDAGTooltipContent(el: HTMLDivElement, node: DAGNode, t: TFn) {
 
   const desc = document.createElement("p");
   desc.style.cssText =
-    "font-size:11px;color:#94a3b8;line-height:1.45;border-top:1px solid #2a2a4a;padding-top:8px;margin:0";
+    "font-size:11px;color:#a29a8b;line-height:1.45;border-top:1px solid #48443c;padding-top:8px;margin:0";
   desc.textContent = meta.description;
   el.appendChild(desc);
 
   const hint = document.createElement("p");
-  hint.style.cssText = "font-size:10px;color:#64748b;line-height:1.45;margin:6px 0 0";
+  hint.style.cssText = "font-size:10px;color:#8f8576;line-height:1.45;margin:6px 0 0";
   hint.textContent = t("orchestration.tooltip.tipClickToFilter");
   el.appendChild(hint);
 }
@@ -972,30 +974,30 @@ function describeNode(node: DAGNode, t: TFn): { layer: string; description: stri
 function borderColorForKind(kind: DAGNode["kind"]): string {
   switch (kind) {
     case "session":
-      return "#6366f1";
+      return "#6879a6";
     case "main":
-      return "#3b82f6";
+      return "#5a8db5";
     case "subagent":
-      return "#22c55e";
+      return "#61ae87";
     case "nested":
-      return "#14b8a6";
+      return "#5eb0aa";
     case "outcome":
-      return "#6366f1";
+      return "#6879a6";
   }
 }
 
 function textColorForKind(kind: DAGNode["kind"]): string {
   switch (kind) {
     case "session":
-      return "#a5b4fc";
+      return "#a5afca";
     case "main":
-      return "#93c5fd";
+      return "#9cbbd3";
     case "subagent":
-      return "#86efac";
+      return "#a1ceb8";
     case "nested":
-      return "#5eead4";
+      return "#9fd0cd";
     case "outcome":
-      return "#c4b5fd";
+      return "#d8a897";
   }
 }
 
@@ -1026,11 +1028,11 @@ function fmtCount(n: number): string {
 // ── Legend data ───────────────────────────────────────────────────────────────
 
 const LEGEND_ITEMS = [
-  { label: "Sessions", color: "#312e81", border: "#6366f1" },
-  { label: "Main Agent", color: "#1e3a5f", border: "#3b82f6" },
-  { label: "Subagent Types", color: "#052e16", border: "#22c55e" },
-  { label: "Compactions", color: "#134e4a", border: "#14b8a6" },
-  { label: "Completed", color: "#052e16", border: "#16a34a" },
-  { label: "Error", color: "#1f0808", border: "#dc2626" },
-  { label: "Abandoned", color: "#1c1a04", border: "#ca8a04" },
+  { label: "Sessions", color: "#282f43", border: "#6879a6" },
+  { label: "Main Agent", color: "#21384a", border: "#5a8db5" },
+  { label: "Subagent Types", color: "#182f24", border: "#61ae87" },
+  { label: "Compactions", color: "#234845", border: "#5eb0aa" },
+  { label: "Completed", color: "#182f24", border: "#4c9470" },
+  { label: "Error", color: "#361511", border: "#ab4236" },
+  { label: "Abandoned", color: "#332b15", border: "#9f8841" },
 ];

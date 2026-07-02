@@ -1165,7 +1165,7 @@ function LimitationsBanner() {
     );
   }
   return (
-    <div className="relative rounded-xl border border-border/70 bg-gradient-to-br from-amber-500/[0.04] via-surface-2 to-surface-1 px-5 py-4 shadow-sm shadow-black/10">
+    <div className="relative rounded border border-accent-700/30 bg-surface-2 px-5 py-4">
       <button
         onClick={minimize}
         className="absolute top-3 right-3 w-6 h-6 rounded-md text-gray-500 hover:text-gray-200 hover:bg-surface-3 inline-flex items-center justify-center transition-colors"
@@ -1466,13 +1466,9 @@ function TokenMeter({ stats }: { stats: TokenStats }) {
   const total = stats.inputTokens + stats.cacheReadTokens + stats.cacheCreationTokens;
   const cap = stats.contextWindow ?? DEFAULT_CONTEXT_WINDOW;
   const pct = Math.min(100, Math.round((total / cap) * 100));
-  const tone = pct >= 95 ? "red" : pct >= 80 ? "amber" : "indigo";
+  const tone = pct >= 95 ? "red" : pct >= 80 ? "amber" : "info";
   const barColor =
-    tone === "red"
-      ? "bg-red-500"
-      : tone === "amber"
-        ? "bg-amber-500"
-        : "bg-gradient-to-r from-cyan-500 to-indigo-500";
+    tone === "red" ? "bg-red-500" : tone === "amber" ? "bg-amber-500" : "bg-info-500";
   return (
     <div className="border-t border-border px-4 py-2 flex items-center gap-3 text-[11px] text-gray-400 flex-wrap">
       <span className="inline-flex items-center gap-1.5">
@@ -1936,12 +1932,12 @@ function Header({
         <div className="flex items-center gap-2">
           <h1 className="text-lg font-semibold text-gray-100">{t("title")}</h1>
           {wsConnected ? (
-            <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+            <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
               {tCommon("live")}
             </span>
           ) : (
-            <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded-full">
+            <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded">
               <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
               {tCommon("offline")}
             </span>
@@ -2191,7 +2187,7 @@ function RunsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center px-4 py-10 overflow-y-auto bg-black/60 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-start justify-center px-4 py-10 overflow-y-auto bg-black/70 animate-fade-in"
       onMouseDown={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
@@ -2355,7 +2351,7 @@ function FilterChipGroup<T extends string>({
             key={opt.value}
             onClick={() => onChange(opt.value)}
             disabled={dim}
-            className={`text-[10.5px] font-medium px-2 py-0.5 rounded-full border transition-colors disabled:opacity-40 ${
+            className={`text-[10.5px] font-medium px-2 py-0.5 rounded border transition-colors disabled:opacity-40 ${
               active
                 ? "bg-accent/15 border-accent/50 text-accent"
                 : "bg-surface-2 border-border text-gray-300 hover:bg-surface-3 hover:border-border-strong"
@@ -2407,13 +2403,13 @@ function UnifiedRunRowView({
         <StatusPill status={row.status} />
         <ModeBadge mode={row.mode} />
         {row.isLive && (
-          <span className="text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-1.5 py-0.5 rounded-full inline-flex items-center gap-1">
+          <span className="text-[10px] font-semibold text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-1.5 py-0.5 rounded inline-flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             {t("runs.liveBadge", "live")}
           </span>
         )}
         {isCurrent && (
-          <span className="text-[10px] font-semibold text-accent bg-accent/10 border border-accent/25 px-1.5 py-0.5 rounded-full">
+          <span className="text-[10px] font-semibold text-accent bg-accent/10 border border-accent/25 px-1.5 py-0.5 rounded">
             {t("runs.currentBadge", "current")}
           </span>
         )}

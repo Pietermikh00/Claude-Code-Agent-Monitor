@@ -30,7 +30,7 @@ function ChartTooltip({ x, y, children }: { x: number; y: number; children: Reac
   const nearRight = x > window.innerWidth - 200;
   return (
     <div
-      className="fixed z-50 px-2 py-1.5 text-xs bg-[#12121f] border border-[#2a2a4a] rounded shadow-xl text-gray-200 pointer-events-none whitespace-nowrap"
+      className="fixed z-50 px-2 py-1.5 text-xs bg-[#1a1816] border border-[#48443c] rounded shadow-xl text-gray-200 pointer-events-none whitespace-nowrap"
       style={{
         left: nearRight ? x - 14 : x + 14,
         top: y - 10,
@@ -69,7 +69,7 @@ function useTooltip() {
 // ── Heatmap ──────────────────────────────────────────────────────────────────
 
 function cellColor(count: number, max: number) {
-  if (count === 0) return "#161625";
+  if (count === 0) return "#131110";
   // Log scale + RGB interpolation across a wide color ramp for maximum perceptual range
   const t = Math.log(count + 1) / Math.log(Math.max(max, 1) + 1);
   // Ramp: near-black indigo → deep indigo → bright indigo → lavender
@@ -245,7 +245,7 @@ function Heatmap({ weeks }: { weeks: Array<Array<{ date: string; count: number }
 
 function Sparkline({
   data,
-  color = "#6366f1",
+  color = "#6879a6",
 }: {
   data: Array<{ date: string; count: number }>;
   color?: string;
@@ -284,7 +284,7 @@ function Sparkline({
 
 function CostTrendLine({
   data,
-  color = "#10b981",
+  color = "#61ae87",
 }: {
   data: Array<{ date: string; cost: number }>;
   color?: string;
@@ -455,7 +455,7 @@ function DonutChart({
     <div className="flex items-center justify-center gap-6 w-full">
       {node}
       <svg width={128} height={128} viewBox="0 0 128 128" className="flex-shrink-0">
-        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#1e1e2e" strokeWidth={stroke} />
+        <circle cx={cx} cy={cy} r={r} fill="none" stroke="#1a1816" strokeWidth={stroke} />
         {segments.map(({ label, value, color }, i) => {
           const dash = (value / total) * circumference;
           const gap = circumference - dash;
@@ -755,17 +755,17 @@ export function Analytics() {
     (data?.tokens.total_cache_read ?? 0) +
     (data?.tokens.total_cache_write ?? 0);
   const tokenMixSegments = [
-    { label: t("common:token.input"), value: data?.tokens.total_input ?? 0, color: "#60a5fa" },
+    { label: t("common:token.input"), value: data?.tokens.total_input ?? 0, color: "#7da5c5" },
     { label: t("common:token.output"), value: data?.tokens.total_output ?? 0, color: "#34d399" },
     {
       label: t("common:token.cacheRead"),
       value: data?.tokens.total_cache_read ?? 0,
-      color: "#a78bfa",
+      color: "#cc8c75",
     },
     {
       label: t("common:token.cacheWrite"),
       value: data?.tokens.total_cache_write ?? 0,
-      color: "#facc15",
+      color: "#c8b479",
     },
   ].filter((s) => s.value > 0);
 
@@ -780,22 +780,22 @@ export function Analytics() {
     {
       label: t("common:status.completed"),
       value: data?.sessions_by_status?.completed ?? 0,
-      color: "#8b5cf6",
+      color: "#be6d50",
     },
     {
       label: t("common:status.active"),
       value: data?.sessions_by_status?.active ?? 0,
-      color: "#10b981",
+      color: "#61ae87",
     },
     {
       label: t("common:status.error"),
       value: data?.sessions_by_status?.error ?? 0,
-      color: "#ef4444",
+      color: "#c55549",
     },
     {
       label: t("common:status.abandoned"),
       value: data?.sessions_by_status?.abandoned ?? 0,
-      color: "#f59e0b",
+      color: "#e99b25",
     },
   ].filter((s) => s.value > 0);
 
@@ -803,22 +803,22 @@ export function Analytics() {
     {
       label: t("common:status.completed"),
       value: data?.agents_by_status?.completed ?? 0,
-      color: "#8b5cf6",
+      color: "#be6d50",
     },
     {
       label: t("common:status.working"),
       value: data?.agents_by_status?.working ?? 0,
-      color: "#10b981",
+      color: "#61ae87",
     },
     {
       label: t("common:status.waiting"),
       value: data?.agents_by_status?.waiting ?? 0,
-      color: "#eab308",
+      color: "#b9a055",
     },
     {
       label: t("common:status.error"),
       value: data?.agents_by_status?.error ?? 0,
-      color: "#ef4444",
+      color: "#c55549",
     },
   ].filter((s) => s.value > 0);
 
@@ -843,12 +843,12 @@ export function Analytics() {
               <div className="flex items-center gap-2">
                 <h1 className="text-lg font-semibold text-gray-100">{t("title")}</h1>
                 {wsConnected ? (
-                  <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                  <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
                     {t("common:live")}
                   </span>
                 ) : (
-                  <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded-full">
+                  <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded">
                     <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
                     {t("common:offline")}
                   </span>
@@ -1164,9 +1164,9 @@ export function Analytics() {
                           label: formatModelName(b.model) ?? b.model,
                           value: Math.round(b.cost * 100),
                           color:
-                            ["#8b5cf6", "#3b82f6", "#10b981", "#f59e0b", "#ef4444", "#ec4899"][
+                            ["#be6d50", "#5a8db5", "#61ae87", "#e99b25", "#c55549", "#b05e6f"][
                               i % 6
-                            ] ?? "#6b7280",
+                            ] ?? "#8f8576",
                         }))}
                         formatTotal={(cents) => fmtCost(cents / 100)}
                       />
@@ -1368,7 +1368,7 @@ export function Analytics() {
                     <p className="text-sm text-gray-500">{t("noSessionTrendData")}</p>
                   ) : (
                     <>
-                      <Sparkline data={dailySessionsLocal.slice(-30)} color="#6366f1" />
+                      <Sparkline data={dailySessionsLocal.slice(-30)} color="#6879a6" />
                       <div className="mt-4 space-y-2">
                         {dailySessionsLocal
                           .slice(-7)

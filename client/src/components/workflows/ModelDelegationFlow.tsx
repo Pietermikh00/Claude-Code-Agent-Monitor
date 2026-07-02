@@ -30,30 +30,33 @@ function fmtTokens(n: number): string {
 
 // ── Color palette per model family ───────────────────────────────────────────
 
+// Flat fills, not gradients (see DESIGN.md → "Never do") — `grad` keeps its
+// two-entry shape only because the <defs> loop below still reads it that
+// way; both entries are the same token color per family.
 const FAMILY_COLORS = {
   opus: {
-    grad: ["#7c3aed", "#a855f7"] as [string, string],
-    stroke: "#a855f7",
-    text: "#e9d5ff",
-    badge: "rgba(168,85,247,0.15)",
+    grad: ["#ab6391", "#ab6391"] as [string, string],
+    stroke: "#ab6391",
+    text: "#dfc3d5",
+    badge: "rgba(171,99,145,0.15)",
   },
   sonnet: {
-    grad: ["#1d4ed8", "#3b82f6"] as [string, string],
-    stroke: "#3b82f6",
-    text: "#bfdbfe",
-    badge: "rgba(59,130,246,0.15)",
+    grad: ["#5a8db5", "#5a8db5"] as [string, string],
+    stroke: "#5a8db5",
+    text: "#c0d3e3",
+    badge: "rgba(90,141,181,0.15)",
   },
   haiku: {
-    grad: ["#065f46", "#10b981"] as [string, string],
-    stroke: "#10b981",
-    text: "#a7f3d0",
-    badge: "rgba(16,185,129,0.15)",
+    grad: ["#61ae87", "#61ae87"] as [string, string],
+    stroke: "#61ae87",
+    text: "#c2e0d1",
+    badge: "rgba(97,174,135,0.15)",
   },
   other: {
-    grad: ["#374151", "#6b7280"] as [string, string],
-    stroke: "#6b7280",
-    text: "#d1d5db",
-    badge: "rgba(107,114,128,0.15)",
+    grad: ["#8f8576", "#8f8576"] as [string, string],
+    stroke: "#8f8576",
+    text: "#bab3a6",
+    badge: "rgba(143,133,118,0.15)",
   },
 } as const;
 
@@ -131,9 +134,9 @@ function renderFlow(
     .attr("x", PADDING.left + NODE_W / 2)
     .attr("y", labelY)
     .attr("text-anchor", "middle")
-    .attr("fill", "#6b7280")
+    .attr("fill", "#8f8576")
     .attr("font-size", 11)
-    .attr("font-family", "Inter, sans-serif")
+    .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
     .attr("letter-spacing", "0.08em")
     .text(t("modelDelegation.mainModels"));
 
@@ -141,9 +144,9 @@ function renderFlow(
     .attr("x", PADDING.left + NODE_W + COL_GAP + NODE_W / 2)
     .attr("y", labelY)
     .attr("text-anchor", "middle")
-    .attr("fill", "#6b7280")
+    .attr("fill", "#8f8576")
     .attr("font-size", 11)
-    .attr("font-family", "Inter, sans-serif")
+    .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
     .attr("letter-spacing", "0.08em")
     .text(t("modelDelegation.subagentModels"));
 
@@ -165,7 +168,7 @@ function renderFlow(
     g.append("path")
       .attr("d", `M${x1},${y1} C${cx},${y1} ${cx},${y2} ${x2},${y2}`)
       .attr("fill", "none")
-      .attr("stroke", "#2a2a3d")
+      .attr("stroke", "#302d27")
       .attr("stroke-width", 1.5)
       .attr("opacity", 0.7);
   });
@@ -211,7 +214,7 @@ function renderFlow(
       .attr("fill", colors.text)
       .attr("font-size", 11)
       .attr("font-weight", "600")
-      .attr("font-family", "Inter, sans-serif")
+      .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
       .text(formatModelName(node.label) ?? node.label);
 
     // Agent count pill
@@ -229,7 +232,7 @@ function renderFlow(
       .attr("text-anchor", "middle")
       .attr("fill", colors.text)
       .attr("font-size", 9.5)
-      .attr("font-family", "Inter, sans-serif")
+      .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
       .text(t("modelDelegation.agentsCount", { count: node.agentCount }));
 
     // Token count
@@ -237,9 +240,9 @@ function renderFlow(
       ng.append("text")
         .attr("x", 12)
         .attr("y", 66)
-        .attr("fill", "#6b7280")
+        .attr("fill", "#8f8576")
         .attr("font-size", 9.5)
-        .attr("font-family", "Inter, sans-serif")
+        .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
         .text(t("modelDelegation.tokensCount", { tokens: fmtTokens(node.totalTokens) }));
     }
 
@@ -249,9 +252,9 @@ function renderFlow(
         .attr("x", NODE_W - 10)
         .attr("y", 66)
         .attr("text-anchor", "end")
-        .attr("fill", "#6b7280")
+        .attr("fill", "#8f8576")
         .attr("font-size", 9.5)
-        .attr("font-family", "Inter, sans-serif")
+        .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
         .text(t("modelDelegation.sessionsCount", { count: node.sessionCount }));
     }
   });
@@ -385,9 +388,9 @@ export function ModelDelegationFlow({ data }: ModelDelegationFlowProps) {
           opacity: 0,
           left: 0,
           top: 0,
-          background: "#12121f",
-          border: "1px solid #2a2a4a",
-          color: "#e2e8f0",
+          background: "#1a1816",
+          border: "1px solid #48443c",
+          color: "#d4cec4",
           minWidth: 240,
           maxWidth: 320,
           transition: "opacity 120ms ease-out",
@@ -435,13 +438,13 @@ function buildModelDelegationTooltip(
       : t("modelDelegation.tooltip.subagentModel");
 
   const title = document.createElement("p");
-  title.style.cssText = "font-size:12px;font-weight:600;color:#e2e8f0;margin:0";
+  title.style.cssText = "font-size:12px;font-weight:600;color:#d4cec4;margin:0";
   title.textContent = node.label;
   el.appendChild(title);
 
   const subtitle = document.createElement("p");
   subtitle.style.cssText =
-    "font-size:10px;color:#64748b;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.05em";
+    "font-size:10px;color:#8f8576;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.05em";
   subtitle.textContent = `${sideLabel} · ${node.family}`;
   el.appendChild(subtitle);
 
@@ -450,10 +453,10 @@ function buildModelDelegationTooltip(
     row.style.cssText =
       "display:flex;justify-content:space-between;gap:16px;font-size:11px;line-height:1.6";
     const lbl = document.createElement("span");
-    lbl.style.color = "#64748b";
+    lbl.style.color = "#8f8576";
     lbl.textContent = label;
     const val = document.createElement("span");
-    val.style.cssText = "color:#cbd5e1;font-weight:500;font-variant-numeric:tabular-nums";
+    val.style.cssText = "color:#bab3a6;font-weight:500;font-variant-numeric:tabular-nums";
     val.textContent = value;
     row.appendChild(lbl);
     row.appendChild(val);
@@ -469,12 +472,12 @@ function buildModelDelegationTooltip(
 
   const desc = document.createElement("p");
   desc.style.cssText =
-    "font-size:11px;color:#94a3b8;line-height:1.45;border-top:1px solid #2a2a4a;padding-top:8px;margin:8px 0 0";
+    "font-size:11px;color:#a29a8b;line-height:1.45;border-top:1px solid #48443c;padding-top:8px;margin:8px 0 0";
   desc.textContent = describeFamily(node.family, t);
   el.appendChild(desc);
 
   const hint = document.createElement("p");
-  hint.style.cssText = "font-size:11px;color:#64748b;line-height:1.45;margin:6px 0 0";
+  hint.style.cssText = "font-size:11px;color:#8f8576;line-height:1.45;margin:6px 0 0";
   hint.textContent =
     node.side === "main"
       ? t("modelDelegation.tooltip.lines.main")

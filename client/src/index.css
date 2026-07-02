@@ -11,7 +11,7 @@
 @layer base {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #2a2a3d #0c0c14;
+    scrollbar-color: #302d27 #0c0b0a;
   }
 
   *::-webkit-scrollbar {
@@ -20,28 +20,28 @@
   }
 
   *::-webkit-scrollbar-track {
-    background: #0c0c14;
+    background: #0c0b0a;
   }
 
   *::-webkit-scrollbar-thumb {
-    background: #2a2a3d;
+    background: #302d27;
     border-radius: 3px;
   }
 
   *::-webkit-scrollbar-thumb:hover {
-    background: #363650;
+    background: #48443c;
   }
 
   ::selection {
-    background: rgba(99, 102, 241, 0.3);
-    color: #e4e4ed;
+    background: rgba(233, 155, 37, 0.28);
+    color: #f5f3ef;
   }
 
   ::-webkit-calendar-picker-indicator {
     filter: invert(1) brightness(0.8);
     cursor: pointer;
     opacity: 0.7;
-    transition: opacity 0.2s;
+    transition: opacity 0.15s;
   }
 
   ::-webkit-calendar-picker-indicator:hover {
@@ -56,27 +56,42 @@
 
 @layer components {
   .card {
-    @apply bg-surface-3 border border-border rounded-xl;
+    @apply bg-surface-3 border border-border rounded;
   }
 
   .card-hover {
-    @apply card transition-all duration-200 hover:border-border-light hover:bg-surface-4;
+    @apply card transition-colors duration-150 hover:border-border-light hover:bg-surface-4;
   }
 
   .btn-primary {
-    @apply inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover text-white text-sm font-medium rounded-lg transition-colors duration-150;
+    /* Near-black ink on the accent reads like an inverted phosphor label —
+       9.5:1 contrast, no white-on-orange. */
+    @apply inline-flex items-center gap-2 px-4 py-2 bg-accent hover:bg-accent-hover active:bg-accent-active text-surface-0 text-sm font-semibold rounded transition-colors duration-150;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center gap-2 px-3 py-1.5 text-sm text-gray-400 hover:text-gray-200 hover:bg-surface-4 rounded-lg transition-colors duration-150;
+    @apply inline-flex items-center gap-2 px-3 py-1.5 text-sm text-gray-400 hover:text-gray-200 hover:bg-surface-4 rounded transition-colors duration-150;
   }
 
+  /* Square-cornered tag, not a SaaS pill — reads like a hardware nameplate. */
   .badge {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-full border whitespace-nowrap shrink-0;
+    @apply inline-flex items-center gap-1.5 px-2 py-0.5 text-xs font-medium rounded border whitespace-nowrap shrink-0;
   }
 
   .input {
-    @apply bg-surface-2 border border-border rounded-lg px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors;
+    @apply bg-surface-2 border border-border rounded px-3 py-2 text-sm text-gray-200 placeholder-gray-500 focus:outline-none focus:border-accent focus:ring-1 focus:ring-accent/30 transition-colors;
+  }
+
+  /* All-caps metadata / eyebrow style — used above every table, panel, and
+     field in place of decorative boxes. */
+  .label {
+    @apply text-xs font-semibold uppercase tracking-wide text-gray-500;
+  }
+
+  /* Reserved exclusively for prose inside rendered markdown/conversation
+     content (see DESIGN.md → Type). Never applied to chrome. */
+  .prose-body {
+    @apply font-sans leading-relaxed;
   }
 }
 
@@ -91,16 +106,19 @@
   }
 }
 
+/* Terminal-cursor blink, not a soft breathing pulse — the one motion
+   signature the lineage keeps (see DESIGN.md → Motion). */
 @keyframes pulse-dot {
   0%,
-  100% {
+  55% {
     opacity: 1;
   }
-  50% {
-    opacity: 0.4;
+  56%,
+  100% {
+    opacity: 0.35;
   }
 }
 
 .animate-pulse-dot {
-  animation: pulse-dot 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: pulse-dot 1.2s steps(2, jump-none) infinite;
 }

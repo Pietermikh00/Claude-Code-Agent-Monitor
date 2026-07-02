@@ -628,7 +628,8 @@ export function tokenClass(type: TokenType): string {
     case "attr":
       return "text-yellow-200";
     case "variable":
-      return "text-amber-300";
+      // Not `amber` — that hue is reserved for the single UI accent.
+      return "text-orange-300";
     case "boolean":
       return "text-orange-300";
     case "diff-add":

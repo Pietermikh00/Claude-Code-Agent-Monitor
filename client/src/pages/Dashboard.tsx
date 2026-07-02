@@ -305,7 +305,7 @@ function SystemHealthTab() {
               raw={`Write velocity (events):\n5 min: ${info.db.load_stats?.m5 ?? 0}\n15 min: ${info.db.load_stats?.m15 ?? 0}\n1 hr: ${info.db.load_stats?.h1 ?? 0}`}
             >
               <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/5 px-2 py-0.5 rounded border border-emerald-500/10 cursor-default">
-                ⚡ {info.db.load_stats?.m5 ?? 0}/{info.db.load_stats?.m15 ?? 0}/
+                {info.db.load_stats?.m5 ?? 0}/{info.db.load_stats?.m15 ?? 0}/
                 {info.db.load_stats?.h1 ?? 0}
               </span>
             </Tip>
@@ -1102,12 +1102,12 @@ export function Dashboard() {
             <div className="flex items-center gap-2">
               <h1 className="text-lg font-semibold text-gray-100">{t("title")}</h1>
               {wsConnected ? (
-                <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
                   {t("common:live")}
                 </span>
               ) : (
-                <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded-full">
+                <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded">
                   <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
                   {t("common:offline")}
                 </span>
@@ -1162,14 +1162,14 @@ export function Dashboard() {
               label={t("activeAgents")}
               value={stats?.active_agents ?? ""}
               icon={Bot}
-              accentColor="text-emerald-400"
+              accentColor="text-accent-400"
               loading={!stats}
             />
             <StatCard
               label={t("activeSubagents")}
               value={stats ? allSubagents.filter((a) => a.status === "working").length : ""}
               icon={GitBranch}
-              accentColor="text-violet-400"
+              accentColor="text-accent-400"
               trend={stats ? `${allSubagents.length}${t("totalTrend")}` : undefined}
               loading={!stats}
             />
@@ -1178,7 +1178,6 @@ export function Dashboard() {
               value={stats ? fmt(stats.events_today) : ""}
               raw={stats ? stats.events_today.toLocaleString() : undefined}
               icon={Zap}
-              accentColor="text-yellow-400"
               loading={!stats}
             />
             <StatCard
@@ -1186,7 +1185,6 @@ export function Dashboard() {
               value={stats ? fmt(stats.total_events) : ""}
               raw={stats ? stats.total_events.toLocaleString() : undefined}
               icon={Activity}
-              accentColor="text-violet-400"
               loading={!stats}
             />
             <StatCard
@@ -1198,7 +1196,6 @@ export function Dashboard() {
                   : undefined
               }
               icon={DollarSign}
-              accentColor="text-emerald-400"
               loading={totalCost === null}
             />
           </div>

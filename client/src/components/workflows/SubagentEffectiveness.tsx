@@ -10,14 +10,14 @@ import { useTranslation } from "react-i18next";
 import type { SubagentEffectivenessItem } from "../../lib/types";
 
 const COLORS = [
-  "#10b981",
-  "#3b82f6",
-  "#a855f7",
-  "#f59e0b",
-  "#f43f5e",
-  "#06b6d4",
-  "#f97316",
-  "#6366f1",
+  "#61ae87",
+  "#5a8db5",
+  "#ab6391",
+  "#e99b25",
+  "#a26d6f",
+  "#5eb0aa",
+  "#be8f50",
+  "#6879a6",
 ] as const;
 
 const RING_RADIUS = 28;
@@ -63,7 +63,7 @@ function SuccessRing({ rate, color }: SuccessRingProps) {
           cy={center}
           r={RING_RADIUS}
           fill="none"
-          stroke="#2a2a3d"
+          stroke="#302d27"
           strokeWidth={RING_STROKE}
         />
         {/* Arc */}
@@ -85,10 +85,10 @@ function SuccessRing({ rate, color }: SuccessRingProps) {
           y={center}
           textAnchor="middle"
           dominantBaseline="central"
-          fill="#e4e4ed"
+          fill="#e8e4de"
           fontSize="13"
           fontWeight="600"
-          fontFamily="Inter, sans-serif"
+          fontFamily="IBM Plex Mono, ui-monospace, monospace"
         >
           {clampedRate.toFixed(0)}%
         </text>
@@ -147,7 +147,7 @@ function Sparkline({ data, color }: SparklineProps) {
                 className="absolute bottom-0 left-0 right-0 rounded-sm transition-all duration-300"
                 style={{
                   height: `${heightPct}%`,
-                  backgroundColor: value > 0 ? color : "#2a2a3d",
+                  backgroundColor: value > 0 ? color : "#302d27",
                   opacity: tip?.index === i ? 1 : value > 0 ? 0.85 : 0.4,
                 }}
               />
@@ -228,7 +228,7 @@ function SparklineTooltip({
     <div
       ref={ref}
       role="tooltip"
-      className="fixed z-[60] px-2 py-1 bg-[#12121f] border border-[#2a2a4a] rounded-md shadow-xl text-[10px] text-gray-200 whitespace-nowrap pointer-events-none"
+      className="fixed z-[60] px-2 py-1 bg-[#1a1816] border border-[#48443c] rounded-md shadow-xl text-[10px] text-gray-200 whitespace-nowrap pointer-events-none"
       style={{ left: pos.left, top: pos.top }}
     >
       <span className="font-medium">{label}</span>

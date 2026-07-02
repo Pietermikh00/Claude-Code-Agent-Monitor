@@ -128,9 +128,9 @@ export function AgentCard({ agent, session, label, onClick }: AgentCardProps) {
       onClick={handleClick}
       className={`card-hover p-4 cursor-pointer overflow-hidden ${
         isWaiting
-          ? "border-l-2 border-l-yellow-500/60"
+          ? "border-l-2 border-l-warn-500/60"
           : isActive
-            ? "border-l-2 border-l-emerald-500/50"
+            ? "border-l-2 border-l-accent-500/60"
             : ""
       }`}
     >

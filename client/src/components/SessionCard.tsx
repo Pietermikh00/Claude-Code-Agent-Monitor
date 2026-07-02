@@ -47,9 +47,9 @@ export function SessionCard({ session, onClick }: SessionCardProps) {
       onClick={handleClick}
       className={`card-hover p-4 cursor-pointer animate-fade-in overflow-hidden ${
         isWaiting
-          ? "border-l-2 border-l-yellow-500/60"
+          ? "border-l-2 border-l-warn-500/60"
           : isActive
-            ? "border-l-2 border-l-emerald-500/50"
+            ? "border-l-2 border-l-accent-500/60"
             : ""
       }`}
     >

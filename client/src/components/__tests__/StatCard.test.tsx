@@ -50,10 +50,12 @@ describe("StatCard", () => {
     expect(svg?.className?.baseVal ?? svg?.getAttribute("class")).toContain("text-emerald-400");
   });
 
-  it("should apply default accent color when not specified", () => {
+  it("should apply the neutral default icon color when not specified", () => {
+    // Per DESIGN.md, color is reserved for status — StatCard icons default to
+    // neutral ink, not the accent hue.
     const { container } = render(<StatCard label="Test" value={0} icon={Activity} />);
     const svg = container.querySelector("svg");
-    expect(svg?.className?.baseVal ?? svg?.getAttribute("class")).toContain("text-accent");
+    expect(svg?.className?.baseVal ?? svg?.getAttribute("class")).toContain("text-gray-500");
   });
 
   it("should render a skeleton placeholder when loading and hide the real value", () => {

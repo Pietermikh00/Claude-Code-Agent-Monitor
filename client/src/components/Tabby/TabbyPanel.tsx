@@ -56,12 +56,12 @@ export function TabbyPanel({
 
   return (
     <div
-      className="w-72 overflow-hidden rounded-2xl border border-border-light bg-surface-2/95 shadow-2xl shadow-black/50 backdrop-blur-md animate-slide-up"
+      className="w-72 overflow-hidden rounded border border-border-light bg-surface-2 animate-slide-up"
       role="dialog"
       aria-label="Tabby companion"
     >
       {/* header */}
-      <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-gradient-to-r from-accent/10 to-transparent px-3.5 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-b border-border/70 bg-accent/5 px-3.5 py-2.5">
         <div className="flex items-center gap-2 min-w-0">
           <span className="text-base leading-none" aria-hidden>
             🐾

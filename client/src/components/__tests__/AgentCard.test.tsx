@@ -235,11 +235,11 @@ describe("AgentCard", () => {
     expect(card?.className).toContain("border-l-2");
   });
 
-  it("should apply yellow border for waiting agents even without awaiting_input_since", () => {
+  it("should apply warn border for waiting agents even without awaiting_input_since", () => {
     const { container } = renderCard(<AgentCard agent={makeAgent({ status: "waiting" })} />);
     const card = container.querySelector(".card-hover");
     expect(card?.className).toContain("border-l-2");
-    expect(card?.className).toContain("border-l-yellow-500/60");
+    expect(card?.className).toContain("border-l-warn-500/60");
   });
 
   it("should not apply active border for completed agents", () => {
@@ -255,7 +255,7 @@ describe("AgentCard", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
-  it("renders waiting badge and yellow accent when awaiting_input_since is set", () => {
+  it("renders waiting badge and warn accent when awaiting_input_since is set", () => {
     const { container } = renderCard(
       <AgentCard
         agent={makeAgent({
@@ -266,7 +266,7 @@ describe("AgentCard", () => {
     );
     expect(screen.getByText("Waiting")).toBeInTheDocument();
     const card = container.querySelector(".card-hover");
-    expect(card?.className).toContain("border-l-yellow-500/60");
+    expect(card?.className).toContain("border-l-warn-500/60");
   });
 
   it("ignores awaiting_input_since once the agent has completed", () => {

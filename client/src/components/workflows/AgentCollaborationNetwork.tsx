@@ -38,29 +38,29 @@ interface PipelineLink extends d3.SimulationLinkDatum<PipelineNode> {
 // ── Constants ──────────────────────────────────────────────────────────────────
 
 const PALETTE = [
-  "#6366f1",
-  "#3b82f6",
-  "#22c55e",
-  "#a855f7",
-  "#f59e0b",
-  "#ec4899",
-  "#06b6d4",
-  "#f97316",
-  "#ef4444",
-  "#14b8a6",
+  "#6879a6",
+  "#5a8db5",
+  "#61ae87",
+  "#ab6391",
+  "#e99b25",
+  "#b05e6f",
+  "#5eb0aa",
+  "#be8f50",
+  "#c55549",
+  "#5eb0aa",
 ];
 
 const STROKE_PALETTE = [
-  "#818cf8",
-  "#60a5fa",
-  "#4ade80",
-  "#c084fc",
-  "#fbbf24",
-  "#f472b6",
-  "#22d3ee",
-  "#fb923c",
-  "#f87171",
-  "#2dd4bf",
+  "#8895b9",
+  "#7da5c5",
+  "#82bfa1",
+  "#bd84a8",
+  "#eeb053",
+  "#c1818d",
+  "#81c1bc",
+  "#cca675",
+  "#d27970",
+  "#81c1bc",
 ];
 
 const MIN_R = 20;
@@ -72,10 +72,10 @@ function appendTooltipRow(parent: HTMLElement, label: string, value: string) {
   const row = document.createElement("div");
   row.style.cssText = "display:flex;justify-content:space-between;gap:16px;font-size:11px";
   const lbl = document.createElement("span");
-  lbl.style.color = "#64748b";
+  lbl.style.color = "#8f8576";
   lbl.textContent = label;
   const val = document.createElement("span");
-  val.style.cssText = "color:#cbd5e1;font-weight:500";
+  val.style.cssText = "color:#bab3a6;font-weight:500";
   val.textContent = value;
   row.appendChild(lbl);
   row.appendChild(val);
@@ -85,7 +85,7 @@ function appendTooltipRow(parent: HTMLElement, label: string, value: string) {
 function appendTooltipDescription(parent: HTMLElement, text: string) {
   const p = document.createElement("p");
   p.style.cssText =
-    "font-size:11px;color:#94a3b8;line-height:1.45;margin:8px 0 0;padding-top:8px;border-top:1px solid #2a2a4a";
+    "font-size:11px;color:#a29a8b;line-height:1.45;margin:8px 0 0;padding-top:8px;border-top:1px solid #48443c";
   p.textContent = text;
   parent.appendChild(p);
 }
@@ -120,13 +120,13 @@ function showTooltip(
   el.textContent = "";
 
   const title = document.createElement("p");
-  title.style.cssText = "font-size:12px;font-weight:600;color:#e2e8f0;margin:0 0 2px";
+  title.style.cssText = "font-size:12px;font-weight:600;color:#d4cec4;margin:0 0 2px";
   title.textContent = d.id;
   el.appendChild(title);
 
   const subtitle = document.createElement("p");
   subtitle.style.cssText =
-    "font-size:10px;color:#64748b;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.05em";
+    "font-size:10px;color:#8f8576;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.05em";
   subtitle.textContent = t("pipeline.tooltip.agentType");
   el.appendChild(subtitle);
 
@@ -253,7 +253,7 @@ export function AgentCollaborationNetwork({
       .attr("orient", "auto")
       .append("path")
       .attr("d", "M0,0 L10,3 L0,6 Z")
-      .attr("fill", "#64748b");
+      .attr("fill", "#8f8576");
 
     // Clone data
     const simNodes = nodes.map((n) => ({ ...n }));
@@ -286,7 +286,7 @@ export function AgentCollaborationNetwork({
       .data(simLinks)
       .join("path")
       .attr("fill", "none")
-      .attr("stroke", "#64748b")
+      .attr("stroke", "#8f8576")
       .attr("stroke-opacity", 0.55)
       .attr("stroke-width", (d) => Math.max(1.5, strokeScale(d.weight)))
       .attr("marker-end", "url(#arrowhead)");
@@ -298,10 +298,10 @@ export function AgentCollaborationNetwork({
       .data(simLinks)
       .join("text")
       .attr("text-anchor", "middle")
-      .attr("fill", "#94a3b8")
+      .attr("fill", "#a29a8b")
       .attr("font-size", "9px")
       .attr("font-weight", "600")
-      .attr("font-family", "Inter, sans-serif")
+      .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
       .attr("pointer-events", "none")
       .text((d) => d.label);
 
@@ -316,19 +316,19 @@ export function AgentCollaborationNetwork({
     nodeEls
       .append("circle")
       .attr("r", (d) => rScale(d.total))
-      .attr("fill", (d) => PALETTE[d.colorIndex] ?? "#6366f1")
+      .attr("fill", (d) => PALETTE[d.colorIndex] ?? "#6879a6")
       .attr("fill-opacity", 0.8)
-      .attr("stroke", (d) => STROKE_PALETTE[d.colorIndex] ?? "#818cf8")
+      .attr("stroke", (d) => STROKE_PALETTE[d.colorIndex] ?? "#8895b9")
       .attr("stroke-width", 2);
 
     nodeEls
       .append("text")
       .attr("text-anchor", "middle")
       .attr("dy", (d) => rScale(d.total) + 14)
-      .attr("fill", "#cbd5e1")
+      .attr("fill", "#bab3a6")
       .attr("font-size", "10px")
       .attr("font-weight", "500")
-      .attr("font-family", "Inter, sans-serif")
+      .attr("font-family", "IBM Plex Mono, ui-monospace, monospace")
       .attr("pointer-events", "none")
       .text((d) => (d.id.length > 16 ? d.id.slice(0, 14) + "\u2026" : d.id));
 
@@ -364,13 +364,13 @@ export function AgentCollaborationNetwork({
         if (tipEl) {
           tipEl.textContent = "";
           const title = document.createElement("p");
-          title.style.cssText = "font-size:12px;font-weight:600;color:#e2e8f0;margin:0 0 2px";
+          title.style.cssText = "font-size:12px;font-weight:600;color:#d4cec4;margin:0 0 2px";
           title.textContent = `${src.id} \u2192 ${tgt.id}`;
           tipEl.appendChild(title);
 
           const subtitle = document.createElement("p");
           subtitle.style.cssText =
-            "font-size:10px;color:#64748b;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.05em";
+            "font-size:10px;color:#8f8576;margin:0 0 8px;text-transform:uppercase;letter-spacing:0.05em";
           subtitle.textContent = t("pipeline.tooltip.edge");
           tipEl.appendChild(subtitle);
 
@@ -555,7 +555,7 @@ export function AgentCollaborationNetwork({
         ref={tooltipRef}
         role="tooltip"
         aria-hidden="true"
-        className="fixed z-50 px-3 py-2 bg-[#12121f] border border-[#2a2a4a] rounded-lg shadow-2xl pointer-events-none"
+        className="fixed z-50 px-3 py-2 bg-surface-2 border border-border-light rounded-lg shadow-2xl pointer-events-none"
         style={{
           opacity: 0,
           left: 0,
@@ -582,8 +582,8 @@ export function AgentCollaborationNetwork({
         ))}
         <div className="flex items-center gap-1.5 ml-2">
           <svg width="20" height="8" className="flex-shrink-0">
-            <line x1="0" y1="4" x2="14" y2="4" stroke="#64748b" strokeWidth="1.5" />
-            <polygon points="14,1 20,4 14,7" fill="#64748b" />
+            <line x1="0" y1="4" x2="14" y2="4" stroke="#8f8576" strokeWidth="1.5" />
+            <polygon points="14,1 20,4 14,7" fill="#8f8576" />
           </svg>
           <span className="text-[11px] text-gray-500">{t("pipeline.legendDesc")}</span>
         </div>

@@ -28,6 +28,8 @@ import type { TranscriptMessage, TranscriptContent, TranscriptSender } from "../
  *  is not always the human (tool results, harness task-notifications, the
  *  orchestrator's task to a subagent) — each sender gets its own label, icon,
  *  and accent so attribution is unambiguous. */
+// Flat tints, not gradients (see DESIGN.md → "Never do") — each transcript
+// role gets one solid categorical hue so attribution reads at a glance.
 const SENDER_STYLES: Record<
   TranscriptSender,
   { label: string; icon: typeof User; avatarRing: string; accentBar: string; headerText: string }
@@ -35,42 +37,38 @@ const SENDER_STYLES: Record<
   user: {
     label: "User",
     icon: User,
-    avatarRing:
-      "bg-gradient-to-br from-blue-500/30 to-cyan-500/20 text-blue-200 ring-1 ring-blue-400/30",
-    accentBar: "before:bg-blue-500/40",
-    headerText: "text-blue-200",
+    avatarRing: "bg-info-500/20 text-info-200 ring-1 ring-info-400/30",
+    accentBar: "before:bg-info-500/40",
+    headerText: "text-info-200",
   },
   assistant: {
     label: "Assistant",
     icon: Bot,
-    avatarRing:
-      "bg-gradient-to-br from-violet-500/30 to-fuchsia-500/20 text-violet-200 ring-1 ring-violet-400/30",
+    avatarRing: "bg-violet-500/20 text-violet-200 ring-1 ring-violet-400/30",
     accentBar: "before:bg-violet-500/40",
     headerText: "text-violet-200",
   },
   orchestrator: {
     label: "Main agent",
     icon: Workflow,
-    avatarRing:
-      "bg-gradient-to-br from-teal-500/30 to-emerald-500/20 text-teal-200 ring-1 ring-teal-400/30",
+    avatarRing: "bg-teal-500/20 text-teal-200 ring-1 ring-teal-400/30",
     accentBar: "before:bg-teal-500/40",
     headerText: "text-teal-200",
   },
   system: {
     label: "System",
     icon: Cog,
-    avatarRing:
-      "bg-gradient-to-br from-slate-500/30 to-gray-500/20 text-gray-300 ring-1 ring-slate-400/30",
-    accentBar: "before:bg-slate-500/40",
+    avatarRing: "bg-gray-500/20 text-gray-300 ring-1 ring-gray-400/30",
+    accentBar: "before:bg-gray-500/40",
     headerText: "text-gray-300",
   },
   tool: {
     label: "Tool",
     icon: Terminal,
-    avatarRing:
-      "bg-gradient-to-br from-amber-500/30 to-orange-500/20 text-amber-200 ring-1 ring-amber-400/30",
-    accentBar: "before:bg-amber-500/40",
-    headerText: "text-amber-200",
+    // Not `amber` — that hue is reserved for the single UI accent.
+    avatarRing: "bg-orange-500/20 text-orange-200 ring-1 ring-orange-400/30",
+    accentBar: "before:bg-orange-500/40",
+    headerText: "text-orange-200",
   },
 };
 import { ToolCallBlock } from "./ToolCallBlock";

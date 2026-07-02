@@ -67,19 +67,22 @@ const STYLES: Record<string, ToolStyle> = {
     bar: "bg-violet-500/60",
     border: "border-violet-500/20",
   },
+  // `amber` is reserved for the single UI accent (primary action / "running
+  // right now") — edit/multiedit use the `orange` (gold) categorical hue
+  // instead so a file-edit chip never gets mistaken for a live-status LED.
   edit: {
     Icon: FilePen,
-    text: "text-amber-300",
-    chip: "bg-amber-500/15 text-amber-300",
-    bar: "bg-amber-500/60",
-    border: "border-amber-500/20",
+    text: "text-orange-300",
+    chip: "bg-orange-500/15 text-orange-300",
+    bar: "bg-orange-500/60",
+    border: "border-orange-500/20",
   },
   multiedit: {
     Icon: FilePen,
-    text: "text-amber-300",
-    chip: "bg-amber-500/15 text-amber-300",
-    bar: "bg-amber-500/60",
-    border: "border-amber-500/20",
+    text: "text-orange-300",
+    chip: "bg-orange-500/15 text-orange-300",
+    bar: "bg-orange-500/60",
+    border: "border-orange-500/20",
   },
   grep: {
     Icon: Search,

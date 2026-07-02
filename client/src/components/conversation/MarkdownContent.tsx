@@ -421,12 +421,7 @@ export function MarkdownContent({ text, dense = false }: MarkdownContentProps) {
             );
 
           case "hr":
-            return (
-              <hr
-                key={idx}
-                className="border-0 h-px bg-gradient-to-r from-transparent via-surface-3 to-transparent my-2"
-              />
-            );
+            return <hr key={idx} className="border-0 h-px bg-border my-2" />;
 
           case "table": {
             const alignClass = (a: "left" | "center" | "right" | null) =>

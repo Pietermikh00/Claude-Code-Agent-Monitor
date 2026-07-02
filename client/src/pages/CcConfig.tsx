@@ -549,12 +549,12 @@ function Header({
           <div className="flex items-center gap-2">
             <h1 className="text-lg font-semibold text-gray-100">{t("title")}</h1>
             {wsConnected ? (
-              <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+              <span className="flex items-center gap-1.5 text-[11px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse-dot" />
                 {tCommon("live")}
               </span>
             ) : (
-              <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded-full">
+              <span className="flex items-center gap-1.5 text-[11px] text-gray-400 bg-gray-500/10 border border-gray-500/20 px-2 py-0.5 rounded">
                 <span className="w-1.5 h-1.5 rounded-full bg-gray-400" />
                 {tCommon("offline")}
               </span>
@@ -706,12 +706,6 @@ function Tabs({ current, onSelect, counts }: TabsProps) {
   };
   return (
     <div className="relative rounded-xl border border-border bg-surface-1">
-      {/* Left edge gradient + chevron */}
-      <div
-        className={`pointer-events-none absolute left-0 top-0 bottom-0 w-12 rounded-l-xl bg-gradient-to-r from-surface-1 to-transparent transition-opacity z-10 ${
-          canScrollLeft ? "opacity-100" : "opacity-0"
-        }`}
-      />
       {canScrollLeft && (
         <button
           onClick={() => scrollByButton(-1)}
@@ -745,7 +739,7 @@ function Tabs({ current, onSelect, counts }: TabsProps) {
               <span>{t(i18nKey)}</span>
               {c !== null && (
                 <span
-                  className={`text-[10px] px-1.5 py-0.5 rounded-full font-semibold ${
+                  className={`text-[10px] px-1.5 py-0.5 rounded font-semibold ${
                     active ? "bg-accent/20 text-accent" : "bg-surface-3 text-gray-400"
                   }`}
                 >
@@ -757,12 +751,6 @@ function Tabs({ current, onSelect, counts }: TabsProps) {
         })}
       </div>
 
-      {/* Right edge gradient + chevron */}
-      <div
-        className={`pointer-events-none absolute right-0 top-0 bottom-0 w-12 rounded-r-xl bg-gradient-to-l from-surface-1 to-transparent transition-opacity z-10 ${
-          canScrollRight ? "opacity-100" : "opacity-0"
-        }`}
-      />
       {canScrollRight && (
         <button
           onClick={() => scrollByButton(1)}
@@ -2244,7 +2232,7 @@ function MemoryPanel({
             <h3 className="text-[11px] font-semibold uppercase tracking-wider text-gray-400">
               {t("memory.autoTitle")}
             </h3>
-            <span className="text-[10px] px-1.5 py-0.5 rounded-full font-semibold bg-surface-3 text-gray-400">
+            <span className="text-[10px] px-1.5 py-0.5 rounded font-semibold bg-surface-3 text-gray-400">
               {q ? `${autoFiltered.length}/${totalAuto}` : totalAuto}
             </span>
           </div>

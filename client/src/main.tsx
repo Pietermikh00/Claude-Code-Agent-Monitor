@@ -6,14 +6,27 @@
 
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-// Latin-only subset (matches the app's previous Google Fonts request) so Vite
-// bundles just the latin WOFF2 per weight instead of every subset.
-import "@fontsource/inter/latin-400.css";
-import "@fontsource/inter/latin-500.css";
-import "@fontsource/inter/latin-600.css";
-import "@fontsource/inter/latin-700.css";
-import "@fontsource/jetbrains-mono/latin-400.css";
-import "@fontsource/jetbrains-mono/latin-500.css";
+// IBM Plex Mono (workhorse — nav/labels/data/headings) + IBM Plex Sans
+// (contrast — reserved for markdown/conversation prose). Latin + Vietnamese
+// subsets only (matches the app's supported locales: en/vi/zh — zh falls
+// back to the OS's system CJK font, same as before this restyle) so Vite
+// bundles just those WOFF2s per weight instead of every script.
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/ibm-plex-mono/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-700.css";
+import "@fontsource/ibm-plex-mono/vietnamese-400.css";
+import "@fontsource/ibm-plex-mono/vietnamese-500.css";
+import "@fontsource/ibm-plex-mono/vietnamese-600.css";
+import "@fontsource/ibm-plex-mono/vietnamese-700.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-sans/latin-700.css";
+import "@fontsource/ibm-plex-sans/vietnamese-400.css";
+import "@fontsource/ibm-plex-sans/vietnamese-500.css";
+import "@fontsource/ibm-plex-sans/vietnamese-600.css";
+import "@fontsource/ibm-plex-sans/vietnamese-700.css";
 import App from "./App";
 import "./i18n";
 import "./index.css";

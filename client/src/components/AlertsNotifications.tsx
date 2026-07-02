@@ -355,7 +355,7 @@ export function AlertsNotifications() {
               {tb.label}
               {tb.badge != null && (
                 <span
-                  className={`text-[10px] font-semibold rounded-full px-1.5 min-w-[18px] text-center ${
+                  className={`text-[10px] font-semibold rounded px-1.5 min-w-[18px] text-center ${
                     tb.key === "activity"
                       ? "text-amber-300 bg-amber-500/15"
                       : active

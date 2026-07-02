@@ -26,7 +26,10 @@ export function StatCard({
   value,
   icon: Icon,
   trend,
-  accentColor = "text-accent",
+  // Neutral by default — color is reserved for status, not decoration
+  // (DESIGN.md → Color). Pass an explicit token class only when the metric
+  // itself is a live/status figure.
+  accentColor = "text-gray-500",
   raw,
   loading = false,
 }: StatCardProps) {

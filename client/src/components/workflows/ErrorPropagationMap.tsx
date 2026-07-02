@@ -8,7 +8,7 @@ import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { ErrorPropagationData } from "../../lib/types";
 
-const DEPTH_COLORS = ["#ef4444", "#f97316", "#eab308", "#a855f7"];
+const DEPTH_COLORS = ["#c55549", "#be8f50", "#b9a055", "#ab6391"];
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
@@ -45,7 +45,7 @@ export function ErrorPropagationMap({ data }: ErrorPropagationMapProps) {
             height="24"
             viewBox="0 0 24 24"
             fill="none"
-            stroke="#10b981"
+            stroke="#61ae87"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"
@@ -127,7 +127,7 @@ export function ErrorPropagationMap({ data }: ErrorPropagationMapProps) {
                     </div>
                     <span
                       className="text-xs font-semibold tabular-nums w-7 text-right transition-colors"
-                      style={{ color: isHovered ? color : "#9ca3af" }}
+                      style={{ color: isHovered ? color : "#a29a8b" }}
                     >
                       {d.count}
                     </span>
@@ -193,7 +193,7 @@ export function ErrorPropagationMap({ data }: ErrorPropagationMapProps) {
                   height="14"
                   viewBox="0 0 24 24"
                   fill="none"
-                  stroke="#f59e0b"
+                  stroke="#e99b25"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"

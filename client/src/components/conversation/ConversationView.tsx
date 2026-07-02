@@ -428,7 +428,7 @@ export function ConversationView({ sessionId, initialTranscriptId }: Conversatio
             scrollToBottom();
             setShowNewMsg(false);
           }}
-          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-violet-600 hover:bg-violet-500 text-white text-xs font-medium px-3 py-1.5 rounded-full shadow-lg transition-colors z-10"
+          className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-accent hover:bg-accent-hover text-surface-0 text-xs font-semibold px-3 py-1.5 rounded border border-accent-700/40 transition-colors z-10"
         >
           <ArrowDown className="w-3 h-3" />
           New messages

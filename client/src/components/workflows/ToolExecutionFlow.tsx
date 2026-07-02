@@ -21,15 +21,15 @@ const LINK_OPACITY_DEFAULT = 0.15;
 const LINK_OPACITY_HOVER = 0.45;
 
 const TOOL_COLORS: Record<string, string> = {
-  Read: "#3b82f6",
-  Write: "#22c55e",
-  Edit: "#eab308",
-  Bash: "#ef4444",
-  Grep: "#a855f7",
-  Glob: "#ec4899",
-  Agent: "#6366f1",
+  Read: "#5a8db5",
+  Write: "#61ae87",
+  Edit: "#b9a055",
+  Bash: "#c55549",
+  Grep: "#ab6391",
+  Glob: "#b05e6f",
+  Agent: "#6879a6",
 };
-const COLOR_DEFAULT = "#64748b";
+const COLOR_DEFAULT = "#8f8576";
 
 function toolColor(name: string): string {
   // Strip the _source / _target suffix we add internally
@@ -300,11 +300,14 @@ export function ToolExecutionFlow({
         .attr("x1", sourceNode.x1 ?? 0)
         .attr("x2", targetNode.x0 ?? 0);
 
+      // Flat fill, not a gradient (see DESIGN.md → "Never do") — both stops
+      // use the link's source-tool color, so the <linearGradient> element
+      // stays (other code still references its id via _gradId) but renders
+      // solid.
       const srcColor = toolColor(sourceNode.id);
-      const tgtColor = toolColor(targetNode.id);
 
       grad.append("stop").attr("offset", "0%").attr("stop-color", srcColor);
-      grad.append("stop").attr("offset", "100%").attr("stop-color", tgtColor);
+      grad.append("stop").attr("offset", "100%").attr("stop-color", srcColor);
 
       (link as SLink & { _gradId: string })._gradId = gradId;
     });
@@ -430,15 +433,15 @@ export function ToolExecutionFlow({
         .attr("dy", "0.35em")
         .attr("text-anchor", anchor)
         .style("font-size", "12px")
-        .style("font-family", "Inter, -apple-system, sans-serif")
-        .style("fill", "#e2e8f0")
+        .style("font-family", "IBM Plex Mono, ui-monospace, monospace")
+        .style("fill", "#d4cec4")
         .style("pointer-events", "none")
         .style("user-select", "none");
 
       text.append("tspan").text(label).style("font-weight", "500");
 
       if (pct) {
-        text.append("tspan").text(pct).style("fill", "#64748b").style("font-size", "11px");
+        text.append("tspan").text(pct).style("fill", "#8f8576").style("font-size", "11px");
       }
     });
 
@@ -484,9 +487,9 @@ export function ToolExecutionFlow({
           opacity: 0,
           left: 0,
           top: 0,
-          background: "#12121f",
-          border: "1px solid #2a2a4a",
-          color: "#e2e8f0",
+          background: "#1a1816",
+          border: "1px solid #48443c",
+          color: "#d4cec4",
           minWidth: 240,
           maxWidth: 320,
           transition: "opacity 120ms ease-out",
@@ -509,10 +512,10 @@ function appendTipRow(parent: HTMLElement, label: string, value: string) {
   row.style.cssText =
     "display:flex;justify-content:space-between;gap:16px;font-size:11px;line-height:1.6";
   const lbl = document.createElement("span");
-  lbl.style.color = "#64748b";
+  lbl.style.color = "#8f8576";
   lbl.textContent = label;
   const val = document.createElement("span");
-  val.style.cssText = "color:#cbd5e1;font-weight:500;font-variant-numeric:tabular-nums";
+  val.style.cssText = "color:#bab3a6;font-weight:500;font-variant-numeric:tabular-nums";
   val.textContent = value;
   row.appendChild(lbl);
   row.appendChild(val);
@@ -533,13 +536,13 @@ function buildToolFlowTooltip(
     const name = localizeToolLabel(payload.rawName);
 
     const title = document.createElement("p");
-    title.style.cssText = "font-size:12px;font-weight:600;color:#e2e8f0;margin:0";
+    title.style.cssText = "font-size:12px;font-weight:600;color:#d4cec4;margin:0";
     title.textContent = name;
     el.appendChild(title);
 
     const subtitle = document.createElement("p");
     subtitle.style.cssText =
-      "font-size:10px;color:#64748b;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.05em";
+      "font-size:10px;color:#8f8576;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.05em";
     subtitle.textContent = t("toolFlow.tooltip.node");
     el.appendChild(subtitle);
 
@@ -548,7 +551,7 @@ function buildToolFlowTooltip(
 
     const desc = document.createElement("p");
     desc.style.cssText =
-      "font-size:11px;color:#94a3b8;line-height:1.45;border-top:1px solid #2a2a4a;padding-top:8px;margin:8px 0 0";
+      "font-size:11px;color:#a29a8b;line-height:1.45;border-top:1px solid #48443c;padding-top:8px;margin:8px 0 0";
     desc.textContent = t("toolFlow.tooltip.nodeDescFmt", { name });
     el.appendChild(desc);
     return;
@@ -559,9 +562,9 @@ function buildToolFlowTooltip(
   const tgt = localizeToolLabel(payload.target);
 
   const title = document.createElement("p");
-  title.style.cssText = "font-size:12px;font-weight:600;color:#e2e8f0;margin:0";
+  title.style.cssText = "font-size:12px;font-weight:600;color:#d4cec4;margin:0";
   const tspanArrow = document.createElement("span");
-  tspanArrow.style.color = "#64748b";
+  tspanArrow.style.color = "#8f8576";
   tspanArrow.textContent = " → ";
   title.appendChild(document.createTextNode(src));
   title.appendChild(tspanArrow);
@@ -570,7 +573,7 @@ function buildToolFlowTooltip(
 
   const subtitle = document.createElement("p");
   subtitle.style.cssText =
-    "font-size:10px;color:#64748b;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.05em";
+    "font-size:10px;color:#8f8576;margin:2px 0 8px;text-transform:uppercase;letter-spacing:0.05em";
   subtitle.textContent = t("toolFlow.tooltip.link");
   el.appendChild(subtitle);
 
@@ -588,7 +591,7 @@ function buildToolFlowTooltip(
 
   const desc = document.createElement("p");
   desc.style.cssText =
-    "font-size:11px;color:#94a3b8;line-height:1.45;border-top:1px solid #2a2a4a;padding-top:8px;margin:8px 0 0";
+    "font-size:11px;color:#a29a8b;line-height:1.45;border-top:1px solid #48443c;padding-top:8px;margin:8px 0 0";
   desc.textContent = t("toolFlow.tooltip.linkDescFmt", { source: src, target: tgt });
   el.appendChild(desc);
 }
@@ -596,14 +599,14 @@ function buildToolFlowTooltip(
 // ── Legend ────────────────────────────────────────────────────────────────────
 
 const LEGEND_ITEMS: Array<{ key: string; color: string }> = [
-  { key: "read", color: "#3b82f6" },
-  { key: "write", color: "#22c55e" },
-  { key: "edit", color: "#eab308" },
-  { key: "bash", color: "#ef4444" },
-  { key: "grep", color: "#a855f7" },
-  { key: "glob", color: "#ec4899" },
-  { key: "agent", color: "#6366f1" },
-  { key: "other", color: "#64748b" },
+  { key: "read", color: "#5a8db5" },
+  { key: "write", color: "#61ae87" },
+  { key: "edit", color: "#b9a055" },
+  { key: "bash", color: "#c55549" },
+  { key: "grep", color: "#ab6391" },
+  { key: "glob", color: "#b05e6f" },
+  { key: "agent", color: "#6879a6" },
+  { key: "other", color: "#8f8576" },
 ];
 
 function Legend() {

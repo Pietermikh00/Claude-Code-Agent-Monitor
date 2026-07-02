@@ -391,7 +391,7 @@ export function WebhookSettings() {
                     {target.last_delivery && (
                       <span
                         title={target.last_delivery.error || undefined}
-                        className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded-full ${
+                        className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded ${
                           target.last_delivery.status === "success"
                             ? "text-emerald-400 bg-emerald-500/10"
                             : "text-red-400 bg-red-500/10"

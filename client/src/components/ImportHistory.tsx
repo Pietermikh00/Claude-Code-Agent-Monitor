@@ -237,7 +237,7 @@ export function ImportHistory() {
                     {guide.default_projects_dir_display}
                   </code>
                   {guide.default_projects_dir_exists ? (
-                    <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
                       <CheckCircle2 className="w-3 h-3" />
                       {t("import.locationFound")}
                       <span className="text-gray-500 ml-1">
@@ -246,7 +246,7 @@ export function ImportHistory() {
                       </span>
                     </span>
                   ) : (
-                    <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2 py-0.5 rounded">
                       <AlertTriangle className="w-3 h-3" />
                       {t("import.locationMissing")}
                     </span>
