@@ -1,0 +1,149 @@
+/**
+ * shell.css — the "macOS window" app shell chrome (DESIGN-OFFICE.md §9/§12).
+ * Scoped to Layout.tsx/Sidebar.tsx only via the `shl-` prefix. These tokens
+ * are deliberately separate from tailwind.config.js so every inner page
+ * keeps rendering through the flat/no-shadow Terminal tokens in DESIGN.md —
+ * only the titlebar + sidebar chrome (and the Office room, see office.css)
+ * read this file.
+ */
+
+:root {
+  --shl-titlebar-h: 40px;
+  --shl-radius: 10px;
+  --shl-radius-sm: 8px;
+  --shl-border: rgba(233, 155, 37, 0.12);
+  --shl-material: rgba(19, 17, 16, 0.94);
+  --shl-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Titlebar ─────────────────────────────────────────────────────────── */
+.shl-titlebar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 35;
+  height: var(--shl-titlebar-h);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 14px;
+  background-color: var(--shl-material);
+  border-bottom: 1px solid var(--shl-border);
+}
+
+.shl-traffic {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.shl-traffic-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 9999px;
+}
+/* The literal macOS window-button colors — deliberately NOT the app's
+   --of-error/waiting/completed status tokens, so these static decorative dots
+   can't be misread as a live error/warn/ok signal. */
+.shl-traffic-dot--red {
+  background-color: #ff5f57;
+}
+.shl-traffic-dot--amber {
+  background-color: #febc2e;
+}
+.shl-traffic-dot--green {
+  background-color: #28c840;
+}
+
+.shl-titlebar-spacer {
+  flex: 1;
+}
+
+.shl-pip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+.shl-pip-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+}
+.shl-pip--live {
+  color: #7fb894;
+}
+.shl-pip--live .shl-pip-dot {
+  background-color: #7fb894;
+  animation: shl-pulse-dot 1.2s steps(2, jump-none) infinite;
+}
+.shl-pip--off {
+  color: #6b6459;
+}
+.shl-pip--off .shl-pip-dot {
+  background-color: #6b6459;
+}
+@keyframes shl-pulse-dot {
+  0%,
+  55% {
+    opacity: 1;
+  }
+  56%,
+  100% {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shl-pip--live .shl-pip-dot {
+    animation: none;
+  }
+}
+
+.shl-credit {
+  font-size: 10px;
+  color: #6b6459;
+  white-space: nowrap;
+}
+
+/* ── Sidebar inset (starts below the titlebar, same fixed positioning as
+   before — no new scroll container, see DESIGN-OFFICE.md §12) ──────────── */
+.shl-sidebar {
+  top: var(--shl-titlebar-h);
+  background-color: var(--shl-material);
+}
+
+/* ── Nav / control geometry — rounder than the global 3px Terminal radius,
+   deliberately (this is the one place DESIGN-OFFICE.md supersedes it) ──── */
+.shl-nav-item {
+  border-radius: var(--shl-radius-sm);
+  border: 1px solid transparent;
+}
+.shl-nav-item--active {
+  background-color: rgba(233, 155, 37, 0.13);
+  color: #eeb053;
+  border-color: rgba(233, 155, 37, 0.3);
+}
+.shl-nav-item:not(.shl-nav-item--active):hover {
+  background-color: rgba(255, 255, 255, 0.045);
+  color: #d4cec4;
+}
+
+.shl-badge {
+  border-radius: var(--shl-radius-sm);
+}
+
+/* Radius-only helper for chips that keep their own Tailwind border/bg utility
+   classes (language switcher etc.) — kept separate from .shl-nav-item so the
+   two never fight over `border-color` specificity. */
+.shl-chip {
+  border-radius: var(--shl-radius-sm);
+}
+
+.shl-panel {
+  border-radius: var(--shl-radius-sm);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.shl-main {
+  padding-top: var(--shl-titlebar-h);
+}

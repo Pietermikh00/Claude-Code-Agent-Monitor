@@ -99,7 +99,7 @@ function formatUptime(seconds: number): string {
   return `${m}m`;
 }
 
-function SystemHealthTab() {
+export function SystemHealthTab() {
   const [info, setInfo] = useState<SystemInfo | null>(null);
   const [workflow, setWorkflow] = useState<WorkflowData | null>(null);
 

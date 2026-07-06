@@ -5696,6 +5696,1148 @@ exports[`screen snapshots > Not found 1`] = `
 </div>
 `;
 
+exports[`screen snapshots > Office 1`] = `
+<div>
+  <div
+    class="flex flex-col gap-4"
+  >
+    <div
+      class="of-board of-board--light flex flex-wrap items-center justify-between gap-3 px-4 py-2.5"
+      style="border-radius: var(--of-radius-panel);"
+    >
+      <div
+        class="flex items-center gap-3"
+      >
+        <div
+          class="flex h-9 w-9 items-center justify-center"
+          style="border-radius: var(--of-radius-chip); background-color: rgba(233, 155, 37, 0.16);"
+        >
+          <svg
+            class="lucide lucide-sofa h-4.5 w-4.5"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            style="color: var(--of-working);"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M20 9V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v3"
+            />
+            <path
+              d="M2 16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-11a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z"
+            />
+            <path
+              d="M4 18v2"
+            />
+            <path
+              d="M20 18v2"
+            />
+            <path
+              d="M12 4v9"
+            />
+          </svg>
+        </div>
+        <div>
+          <div
+            class="flex items-center gap-2"
+          >
+            <h1
+              class="text-lg font-semibold"
+              style="color: var(--of-ink);"
+            >
+              Agent Office
+            </h1>
+          </div>
+          <p
+            class="text-xs"
+            style="color: var(--of-ink-5);"
+          >
+            Your Claude Code fleet, one desk per session
+          </p>
+        </div>
+      </div>
+      <div
+        class="flex items-center gap-3"
+      >
+        <div
+          class="flex p-0.5"
+          style="border-radius: var(--of-radius-chip); border: 1px solid var(--of-border-wood-soft); background-color: rgba(0, 0, 0, 0.05);"
+        >
+          <button
+            class="flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium transition-colors"
+            style="border-radius: var(--of-radius-chip); color: var(--of-ink); background-color: rgba(233, 155, 37, 0.22);"
+          >
+            <svg
+              class="lucide lucide-activity h-3.5 w-3.5"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+              />
+            </svg>
+             Office
+          </button>
+          <button
+            class="flex items-center gap-2 px-2.5 py-1.5 text-xs font-medium transition-colors"
+            style="border-radius: var(--of-radius-chip); color: var(--of-ink-5); background-color: transparent;"
+          >
+            <svg
+              class="lucide lucide-server h-3.5 w-3.5"
+              fill="none"
+              height="24"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              viewBox="0 0 24 24"
+              width="24"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <rect
+                height="8"
+                rx="2"
+                ry="2"
+                width="20"
+                x="2"
+                y="2"
+              />
+              <rect
+                height="8"
+                rx="2"
+                ry="2"
+                width="20"
+                x="2"
+                y="14"
+              />
+              <line
+                x1="6"
+                x2="6.01"
+                y1="6"
+                y2="6"
+              />
+              <line
+                x1="6"
+                x2="6.01"
+                y1="18"
+                y2="18"
+              />
+            </svg>
+             Health
+          </button>
+        </div>
+        <button
+          class="flex flex-shrink-0 items-center gap-2 px-3 py-1.5 text-xs font-medium transition-colors"
+          style="border-radius: var(--of-radius-chip); color: var(--of-ink-2);"
+        >
+          <svg
+            class="lucide lucide-refresh-cw h-4 w-4"
+            fill="none"
+            height="24"
+            stroke="currentColor"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            viewBox="0 0 24 24"
+            width="24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"
+            />
+            <path
+              d="M21 3v5h-5"
+            />
+            <path
+              d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"
+            />
+            <path
+              d="M8 16H3v5"
+            />
+          </svg>
+           Refresh
+        </button>
+      </div>
+    </div>
+    <div
+      class="grid grid-cols-1 items-start gap-4 lg:grid-cols-[minmax(0,1fr)_330px]"
+    >
+      <div
+        class="of-room of-pixelated relative overflow-hidden"
+      >
+        <div
+          class="of-wall relative flex flex-col gap-3 px-4 pb-4 pt-3"
+        >
+          <div
+            aria-hidden="true"
+            class="flex items-center justify-around px-2"
+          >
+            <div
+              aria-hidden="true"
+              class="of-pixelated "
+              style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/window-glass.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+            />
+            <div
+              aria-hidden="true"
+              class="of-pixelated "
+              style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/window-pane.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+            />
+            <div
+              aria-hidden="true"
+              class="of-pixelated "
+              style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/window-glass.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+            />
+            <div
+              aria-hidden="true"
+              class="of-pixelated "
+              style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/window-pane.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+            />
+            <div
+              aria-hidden="true"
+              class="of-pixelated "
+              style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/window-glass.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+            />
+            <div
+              aria-hidden="true"
+              class="of-pixelated "
+              style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/window-pane.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+            />
+          </div>
+          <div
+            class="flex items-end justify-center gap-4"
+          >
+            <div
+              aria-hidden="true"
+              class="hidden shrink-0 items-end gap-3 md:flex"
+            >
+              <div
+                aria-hidden="true"
+                class="of-pixelated "
+                style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/clock.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px;"
+              />
+              <div
+                aria-hidden="true"
+                class="of-pixelated "
+                style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/wall-art-landscape.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px;"
+              />
+            </div>
+            <div
+              class="w-full max-w-3xl"
+            >
+              <section
+                aria-label="Fleet scoreboard"
+                class="of-board of-board--dark of-mount px-3 py-2.5"
+              >
+                <div
+                  class="mb-2 flex items-center gap-2"
+                >
+                  <span
+                    class="h-2 w-2 rounded-full"
+                    style="background-color: var(--of-working); box-shadow: 0 0 6px var(--of-working);"
+                  />
+                  <h2
+                    class="text-[11px] font-bold uppercase tracking-[0.15em]"
+                    style="color: var(--of-board-heading);"
+                  >
+                    Today at the office
+                  </h2>
+                </div>
+                <div
+                  class="grid gap-2"
+                  style="grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));"
+                >
+                  <div
+                    class="of-tile flex flex-col items-center border border-white/5 bg-black/25 px-1.5 py-1.5"
+                    title="Sessions: 0"
+                  >
+                    <svg
+                      class="lucide lucide-folder-open mb-1 h-3.5 w-3.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      style="color: var(--of-board-ink-muted);"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"
+                      />
+                    </svg>
+                    <span
+                      class="font-mono text-base font-extrabold leading-none"
+                      style="color: var(--of-board-value);"
+                    >
+                      0
+                    </span>
+                    <span
+                      class="mt-1 text-center text-[8px] uppercase tracking-wide"
+                      style="color: var(--of-ink-5);"
+                    >
+                      Sessions
+                    </span>
+                  </div>
+                  <div
+                    class="of-tile flex flex-col items-center border border-white/5 bg-black/25 px-1.5 py-1.5"
+                    title="Active agents: 0"
+                  >
+                    <svg
+                      class="lucide lucide-bot mb-1 h-3.5 w-3.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      style="color: var(--of-working);"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M12 8V4H8"
+                      />
+                      <rect
+                        height="12"
+                        rx="2"
+                        width="16"
+                        x="4"
+                        y="8"
+                      />
+                      <path
+                        d="M2 14h2"
+                      />
+                      <path
+                        d="M20 14h2"
+                      />
+                      <path
+                        d="M15 13v2"
+                      />
+                      <path
+                        d="M9 13v2"
+                      />
+                    </svg>
+                    <span
+                      class="font-mono text-base font-extrabold leading-none"
+                      style="color: var(--of-waiting);"
+                    >
+                      0
+                    </span>
+                    <span
+                      class="mt-1 text-center text-[8px] uppercase tracking-wide"
+                      style="color: var(--of-ink-5);"
+                    >
+                      Active agents
+                    </span>
+                  </div>
+                  <div
+                    class="of-tile flex flex-col items-center border border-white/5 bg-black/25 px-1.5 py-1.5"
+                    title="Active helpers: 0"
+                  >
+                    <svg
+                      class="lucide lucide-git-branch mb-1 h-3.5 w-3.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      style="color: var(--of-working);"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <line
+                        x1="6"
+                        x2="6"
+                        y1="3"
+                        y2="15"
+                      />
+                      <circle
+                        cx="18"
+                        cy="6"
+                        r="3"
+                      />
+                      <circle
+                        cx="6"
+                        cy="18"
+                        r="3"
+                      />
+                      <path
+                        d="M18 9a9 9 0 0 1-9 9"
+                      />
+                    </svg>
+                    <span
+                      class="font-mono text-base font-extrabold leading-none"
+                      style="color: var(--of-waiting);"
+                    >
+                      0
+                    </span>
+                    <span
+                      class="mt-1 text-center text-[8px] uppercase tracking-wide"
+                      style="color: var(--of-ink-5);"
+                    >
+                      Active helpers
+                    </span>
+                  </div>
+                  <div
+                    class="of-tile flex flex-col items-center border border-white/5 bg-black/25 px-1.5 py-1.5"
+                    title="Events today: 0"
+                  >
+                    <svg
+                      class="lucide lucide-zap mb-1 h-3.5 w-3.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      style="color: var(--of-board-ink-muted);"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
+                      />
+                    </svg>
+                    <span
+                      class="font-mono text-base font-extrabold leading-none"
+                      style="color: var(--of-board-value);"
+                    >
+                      0
+                    </span>
+                    <span
+                      class="mt-1 text-center text-[8px] uppercase tracking-wide"
+                      style="color: var(--of-ink-5);"
+                    >
+                      Events today
+                    </span>
+                  </div>
+                  <div
+                    class="of-tile flex flex-col items-center border border-white/5 bg-black/25 px-1.5 py-1.5"
+                    title="Total events: 0"
+                  >
+                    <svg
+                      class="lucide lucide-activity mb-1 h-3.5 w-3.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      style="color: var(--of-board-ink-muted);"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <path
+                        d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"
+                      />
+                    </svg>
+                    <span
+                      class="font-mono text-base font-extrabold leading-none"
+                      style="color: var(--of-board-value);"
+                    >
+                      0
+                    </span>
+                    <span
+                      class="mt-1 text-center text-[8px] uppercase tracking-wide"
+                      style="color: var(--of-ink-5);"
+                    >
+                      Total events
+                    </span>
+                  </div>
+                  <div
+                    class="of-tile flex flex-col items-center border border-white/5 bg-black/25 px-1.5 py-1.5"
+                    title="Total cost: $0.00"
+                  >
+                    <svg
+                      class="lucide lucide-dollar-sign mb-1 h-3.5 w-3.5"
+                      fill="none"
+                      height="24"
+                      stroke="currentColor"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      style="color: var(--of-board-ink-muted);"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      xmlns="http://www.w3.org/2000/svg"
+                    >
+                      <line
+                        x1="12"
+                        x2="12"
+                        y1="2"
+                        y2="22"
+                      />
+                      <path
+                        d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"
+                      />
+                    </svg>
+                    <span
+                      class="font-mono text-base font-extrabold leading-none"
+                      style="color: var(--of-board-value);"
+                    >
+                      $0.00
+                    </span>
+                    <span
+                      class="mt-1 text-center text-[8px] uppercase tracking-wide"
+                      style="color: var(--of-ink-5);"
+                    >
+                      Total cost
+                    </span>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <div
+              aria-hidden="true"
+              class="hidden shrink-0 items-end gap-3 md:flex"
+            >
+              <div
+                aria-hidden="true"
+                class="of-pixelated "
+                style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/wall-art-portrait.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px;"
+              />
+              <div
+                aria-hidden="true"
+                class="of-pixelated "
+                style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/wall-art-landscape.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; transform: scaleX(-1);"
+              />
+            </div>
+          </div>
+        </div>
+        <div
+          class="of-floor relative"
+          style="background-image: url("/assets/office/sprites/floor-tan.png"); background-repeat: repeat; background-size: 48px 48px; min-height: 660px;"
+        >
+          <div
+            aria-hidden="true"
+            class="of-pixelated of-sway pointer-events-none absolute right-2 top-0"
+            style="width: 32px; height: 64px; background-image: url("/assets/office/sprites/plant.png"); background-repeat: no-repeat; background-size: 32px 64px; background-position: 0px 0px; z-index: 0;"
+          />
+          <div
+            aria-hidden="true"
+            class="of-pixelated of-sway pointer-events-none absolute bottom-2 right-2"
+            style="width: 32px; height: 64px; background-image: url("/assets/office/sprites/plant-3.png"); background-repeat: no-repeat; background-size: 32px 64px; background-position: 0px 0px; z-index: 0;"
+          />
+          <div
+            aria-hidden="true"
+            class="of-pixelated pointer-events-none absolute bottom-2 left-2"
+            style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/bin-orange.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; z-index: 0;"
+          />
+          <section
+            class="relative z-[2] px-6 pb-2 pt-8 sm:px-8"
+          >
+            <h3
+              class="of-zone-label"
+            >
+              <svg
+                aria-hidden="true"
+                class="lucide lucide-layout-grid h-3 w-3"
+                fill="none"
+                height="24"
+                stroke="currentColor"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                viewBox="0 0 24 24"
+                width="24"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <rect
+                  height="7"
+                  rx="1"
+                  width="7"
+                  x="3"
+                  y="3"
+                />
+                <rect
+                  height="7"
+                  rx="1"
+                  width="7"
+                  x="14"
+                  y="3"
+                />
+                <rect
+                  height="7"
+                  rx="1"
+                  width="7"
+                  x="14"
+                  y="14"
+                />
+                <rect
+                  height="7"
+                  rx="1"
+                  width="7"
+                  x="3"
+                  y="14"
+                />
+              </svg>
+               Workstations
+            </h3>
+            <div>
+              <p
+                class="mb-2 text-xs font-medium"
+                style="color: var(--of-ink-4);"
+              >
+                Nobody's clocked in — the desks are ready when a session starts.
+              </p>
+              <div
+                aria-hidden="true"
+                class="of-rug-bar"
+              />
+              <div
+                class="grid justify-items-center gap-x-6 gap-y-10 pb-2 pt-4"
+                style="grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));"
+              >
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+                <div
+                  aria-hidden="true"
+                  class="of-desk-vacant flex flex-col items-center gap-2"
+                >
+                  <div
+                    class="relative"
+                    style="width: 96px; height: 96px;"
+                  >
+                    <span
+                      class="pointer-events-none absolute inset-x-2 bottom-1 h-3 rounded-full bg-black/10 blur-[2px]"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; left: 32px; top: 26px;"
+                    />
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute"
+                      style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/desk.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px; left: 0px; bottom: 4px;"
+                    />
+                  </div>
+                  <div
+                    class="w-[104px] text-center"
+                    style="visibility: hidden;"
+                  >
+                    <div
+                      class="truncate text-[11px] font-semibold"
+                    >
+                      vacant
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          <div
+            class="relative z-[2] flex flex-wrap justify-center gap-6 px-6 pb-8 pt-4 sm:px-8"
+          >
+            <div
+              class="of-zone-panel"
+              style="width: 292px;"
+            >
+              <div
+                class="of-zone-label"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-coffee h-3 w-3"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M10 2v2"
+                  />
+                  <path
+                    d="M14 2v2"
+                  />
+                  <path
+                    d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"
+                  />
+                  <path
+                    d="M6 2v2"
+                  />
+                </svg>
+                 Break room
+              </div>
+              <div
+                class="relative flex items-end justify-center gap-3 pt-2"
+                style="min-height: 148px;"
+              >
+                <div
+                  aria-hidden="true"
+                  class="of-pixelated pointer-events-none absolute opacity-90"
+                  style="width: 150px; height: 48px; background-image: url("/assets/office/sprites/rug-tan.png"); background-repeat: no-repeat; background-size: 150px 48px; background-position: 0px 0px; left: 50%; bottom: 4px; transform: translateX(-50%); z-index: 0;"
+                />
+                <div
+                  aria-hidden="true"
+                  class="of-pixelated of-sway relative"
+                  style="width: 32px; height: 64px; background-image: url("/assets/office/sprites/plant-2.png"); background-repeat: no-repeat; background-size: 32px 64px; background-position: 0px 0px; z-index: 1;"
+                />
+                <div
+                  aria-hidden="true"
+                  class="of-pixelated relative"
+                  style="width: 150px; height: 48px; background-image: url("/assets/office/sprites/sofa-gray.png"); background-repeat: no-repeat; background-size: 150px 48px; background-position: 0px 0px; z-index: 1;"
+                />
+                <div
+                  class="relative flex flex-col items-center gap-2"
+                  style="z-index: 1;"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="of-pixelated "
+                    style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/watercooler.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+                  />
+                  <div
+                    aria-hidden="true"
+                    class="of-pixelated "
+                    style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/fridge.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="of-zone-panel"
+              style="width: 280px;"
+            >
+              <div
+                class="of-zone-label"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-users h-3 w-3"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"
+                  />
+                  <circle
+                    cx="9"
+                    cy="7"
+                    r="4"
+                  />
+                  <path
+                    d="M22 21v-2a4 4 0 0 0-3-3.87"
+                  />
+                  <path
+                    d="M16 3.13a4 4 0 0 1 0 7.75"
+                  />
+                </svg>
+                 Meeting
+              </div>
+              <div
+                class="flex flex-col items-center gap-1 pt-2"
+              >
+                <div
+                  aria-hidden="true"
+                  class="of-pixelated "
+                  style="width: 96px; height: 48px; background-image: url("/assets/office/sprites/whiteboard.png"); background-repeat: no-repeat; background-size: 96px 48px; background-position: 0px 0px;"
+                />
+                <div
+                  class="flex items-center"
+                  style="margin-top: 10px;"
+                >
+                  <div
+                    aria-hidden="true"
+                    class="of-pixelated "
+                    style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/chair-wood.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+                  />
+                  <div
+                    class="relative"
+                    style="width: 96px;"
+                  >
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute left-1/2"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; top: -22px; transform: translateX(-50%);"
+                    />
+                    <div
+                      class="flex"
+                    >
+                      <div
+                        aria-hidden="true"
+                        class="of-pixelated "
+                        style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/table.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+                      />
+                      <div
+                        aria-hidden="true"
+                        class="of-pixelated "
+                        style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/table.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+                      />
+                    </div>
+                    <div
+                      aria-hidden="true"
+                      class="of-pixelated absolute left-1/2"
+                      style="width: 32px; height: 32px; background-image: url("/assets/office/sprites/chair.png"); background-repeat: no-repeat; background-size: 32px 32px; background-position: 0px 0px; bottom: -22px; transform: translateX(-50%);"
+                    />
+                  </div>
+                  <div
+                    aria-hidden="true"
+                    class="of-pixelated "
+                    style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/chair-wood-2.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+                  />
+                </div>
+              </div>
+            </div>
+            <div
+              class="of-zone-panel"
+              style="width: 252px;"
+            >
+              <div
+                class="of-zone-label"
+              >
+                <svg
+                  aria-hidden="true"
+                  class="lucide lucide-archive h-3 w-3"
+                  fill="none"
+                  height="24"
+                  stroke="currentColor"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                  width="24"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <rect
+                    height="5"
+                    rx="1"
+                    width="20"
+                    x="2"
+                    y="3"
+                  />
+                  <path
+                    d="M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8"
+                  />
+                  <path
+                    d="M10 12h4"
+                  />
+                </svg>
+                 Storage
+              </div>
+              <div
+                class="flex items-end justify-center gap-3 pt-2"
+                style="min-height: 148px;"
+              >
+                <div
+                  aria-hidden="true"
+                  class="of-pixelated "
+                  style="width: 48px; height: 99px; background-image: url("/assets/office/sprites/wardrobe.png"); background-repeat: no-repeat; background-size: 48px 99px; background-position: 0px 0px;"
+                />
+                <div
+                  aria-hidden="true"
+                  class="of-pixelated "
+                  style="width: 48px; height: 48px; background-image: url("/assets/office/sprites/cabinet-metal.png"); background-repeat: no-repeat; background-size: 48px 48px; background-position: 0px 0px;"
+                />
+                <div
+                  aria-hidden="true"
+                  class="of-pixelated "
+                  style="width: 64px; height: 96px; background-image: url("/assets/office/sprites/crates-stack.png"); background-repeat: no-repeat; background-size: 64px 96px; background-position: 0px 0px;"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          aria-hidden="true"
+          class="of-daynight of-daynight--day"
+        />
+      </div>
+      <div
+        class="of-sticky-panel lg:sticky lg:top-4"
+      >
+        <section
+          aria-label="Recent activity"
+          class="of-board of-board--light of-mount flex max-h-[calc(100vh-5.5rem)] flex-col"
+        >
+          <div
+            class="flex items-center gap-2 border-b px-3 py-2"
+            style="border-color: var(--of-border-wood-soft);"
+          >
+            <span
+              class="h-2.5 w-2.5 rounded-full"
+              style="background-color: var(--of-error);"
+            />
+            <h2
+              class="text-[11px] font-bold uppercase tracking-[0.15em]"
+              style="color: var(--of-ink-3);"
+            >
+              Notice board
+            </h2>
+          </div>
+          <p
+            class="px-3 py-6 text-center text-xs"
+            style="color: var(--of-ink-6);"
+          >
+            Quiet in here. No activity yet.
+          </p>
+        </section>
+      </div>
+    </div>
+  </div>
+</div>
+`;
+
 exports[`screen snapshots > Run 1`] = `
 <div>
   <div

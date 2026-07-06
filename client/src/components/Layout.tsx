@@ -1,14 +1,23 @@
 /**
  * @file Layout.tsx
  * @description Defines the Layout component that serves as the main structure for the application, including a collapsible sidebar and a main content area. The sidebar's collapsed state is stored in localStorage to persist user preferences across sessions. The component uses React Router's Outlet to render nested routes within the main content area and adjusts its layout based on the sidebar's state.
+ *
+ * Shell chrome (titlebar + sidebar geometry) follows DESIGN-OFFICE.md §9/§12
+ * — a calm macOS-window feel wrapping every route. The titlebar is a slim
+ * fixed strip; the sidebar/main keep their original fixed/normal-flow
+ * positioning and the document as the sole scroll container (several inner
+ * pages read window-level scroll for sticky/scroll-spy behavior — see
+ * DESIGN-OFFICE.md §12), so only geometry/paint changed here, not behavior.
  * @author Son Nguyen <hoangson091104@gmail.com>
  */
 
 import { useState, useCallback } from "react";
 import { Outlet } from "react-router-dom";
 import { Sidebar, SIDEBAR_STORAGE_KEY, loadCollapsed } from "./Sidebar";
+import { ShellTitlebar } from "./ShellTitlebar";
 import { UpdateNotifier } from "./UpdateNotifier";
 import { Tabby } from "./Tabby/Tabby";
+import "./shell.css";
 
 interface LayoutProps {
   wsConnected: boolean;
@@ -29,11 +38,12 @@ export function Layout({ wsConnected }: LayoutProps) {
 
   return (
     <div className="min-h-screen bg-surface-0">
+      <ShellTitlebar wsConnected={wsConnected} />
       <UpdateNotifier />
       <Tabby />
       <Sidebar wsConnected={wsConnected} collapsed={collapsed} onToggle={toggle} />
       <main
-        className="min-h-screen min-w-0 transition-[margin-left,width] duration-200"
+        className="shl-main min-h-screen min-w-0 transition-[margin-left,width] duration-200"
         style={{
           marginLeft: collapsed ? "4.25rem" : "15rem",
           width: collapsed ? "calc(100% - 4.25rem)" : "calc(100% - 15rem)",

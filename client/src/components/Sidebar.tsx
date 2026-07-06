@@ -37,6 +37,7 @@ import type { LucideIcon } from "lucide-react";
 import { api } from "../lib/api";
 import { eventBus } from "../lib/eventBus";
 import type { UpdateStatusPayload, WSMessage } from "../lib/types";
+import "./shell.css";
 
 function isUpdatePayload(x: unknown): x is UpdateStatusPayload {
   return typeof x === "object" && x !== null && "git_repo" in x && "update_available" in x;
@@ -343,14 +344,14 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
 
   return (
     <aside
-      className={`fixed left-0 top-0 bottom-0 bg-surface-1 border-r border-border flex flex-col z-30 overflow-hidden transition-[width] duration-200 ${
+      className={`shl-sidebar fixed left-0 bottom-0 border-r border-border flex flex-col z-30 overflow-hidden transition-[width] duration-200 ${
         collapsed ? "w-[4.25rem]" : "w-60"
       }`}
     >
       {/* Brand */}
       <div className="px-3 py-4 border-b border-border flex-shrink-0">
         <div className={`flex items-center ${collapsed ? "justify-center" : "gap-3 px-2"}`}>
-          <div className="w-8 h-8 rounded-lg bg-accent/20 flex items-center justify-center flex-shrink-0">
+          <div className="shl-badge w-8 h-8 bg-accent/20 flex items-center justify-center flex-shrink-0">
             <Activity className="w-4 h-4 text-accent" />
           </div>
           {!collapsed && (
@@ -377,13 +378,9 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
                 end={to === "/"}
                 title={collapsed ? label : undefined}
                 className={({ isActive }) =>
-                  `flex items-center gap-3 rounded-lg text-sm font-medium transition-colors duration-150 ${
+                  `shl-nav-item flex items-center gap-3 text-sm font-medium transition-colors duration-150 ${
                     collapsed ? "justify-center px-2 py-2.5" : "px-3 py-2.5"
-                  } ${
-                    isActive
-                      ? "bg-accent/10 text-accent border border-accent/20"
-                      : "text-gray-400 hover:text-gray-200 hover:bg-surface-3 border border-transparent"
-                  }`
+                  } ${isActive ? "shl-nav-item--active" : "text-gray-400"}`
                 }
               >
                 <Icon className="w-4 h-4 flex-shrink-0" />
@@ -421,7 +418,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
         {collapsed ? (
           <button
             onClick={toggleLang}
-            className="w-full h-9 rounded-lg border border-border bg-surface-2 text-gray-300 hover:bg-surface-3 hover:text-gray-100 transition-colors flex flex-col items-center justify-center gap-0.5"
+            className="shl-panel w-full h-9 bg-surface-2 text-gray-300 hover:bg-surface-3 hover:text-gray-100 transition-colors flex flex-col items-center justify-center gap-0.5"
             title={switchLanguageTitle}
             aria-label={switchLanguageTitle}
           >
@@ -431,7 +428,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             </span>
           </button>
         ) : (
-          <div className="rounded-lg border border-border bg-surface-2 p-2">
+          <div className="shl-panel bg-surface-2 p-2">
             <p className="px-1 text-[10px] font-semibold uppercase tracking-wider text-gray-500">
               {t("nav:language")}
             </p>
@@ -445,7 +442,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
                     aria-pressed={active}
                     aria-label={t(`nav:languageNames.${language}`)}
                     title={t(`nav:languageNames.${language}`)}
-                    className={`rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+                    className={`shl-chip px-2 py-1.5 text-[11px] font-semibold transition-colors ${
                       active
                         ? "bg-accent/20 text-accent border border-accent/30"
                         : "bg-surface-1 text-gray-400 border border-border hover:bg-surface-3 hover:text-gray-200"
@@ -464,7 +461,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
       <div className="px-2 py-2 flex-shrink-0">
         <button
           onClick={onToggle}
-          className={`w-full h-10 rounded-lg border border-border bg-surface-2 transition-colors ${
+          className={`shl-panel w-full h-10 bg-surface-2 transition-colors ${
             collapsed
               ? "flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-surface-3"
               : "flex items-center gap-2.5 px-3 text-gray-300 hover:text-gray-100 hover:bg-surface-3"
@@ -494,7 +491,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
           onClick={() => setStatusModalOpen(true)}
           aria-label={t("nav:connectionDetails")}
           title={t("nav:connectionDetails")}
-          className={`rounded-lg border border-border bg-surface-2 hover:bg-surface-3 transition-colors text-left cursor-pointer ${
+          className={`shl-panel bg-surface-2 hover:bg-surface-3 transition-colors text-left cursor-pointer ${
             collapsed
               ? "w-8 h-8 mx-auto flex items-center justify-center p-0"
               : "block w-full px-2.5 py-2"
@@ -529,7 +526,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             disabled={checking}
             title={checkTitle}
             aria-label={checkTitle}
-            className={`relative w-8 h-8 mx-auto flex items-center justify-center rounded-lg border bg-surface-2 transition-colors disabled:opacity-60 ${
+            className={`shl-chip relative w-8 h-8 mx-auto flex items-center justify-center border bg-surface-2 transition-colors disabled:opacity-60 ${
               updateAvailable
                 ? "border-emerald-500/40 text-emerald-400 hover:bg-emerald-500/10"
                 : checkError
@@ -548,7 +545,7 @@ export function Sidebar({ wsConnected, collapsed, onToggle }: SidebarProps) {
             onClick={onCheckUpdates}
             disabled={checking}
             title={checkTitle}
-            className={`w-full rounded-lg border bg-surface-2 px-2.5 py-2 text-xs transition-colors disabled:opacity-60 flex items-center justify-between gap-2 ${
+            className={`shl-chip w-full border bg-surface-2 px-2.5 py-2 text-xs transition-colors disabled:opacity-60 flex items-center justify-between gap-2 ${
               updateAvailable
                 ? "border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/10"
                 : checkError

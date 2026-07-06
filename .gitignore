@@ -72,3 +72,6 @@ coverage/
 # Design review screenshots (restyle verification captures — real session
 # content, never committed)
 design-review/
+
+# Office asset raw downloads (only sprites/ + MANIFEST tracked)
+client/public/assets/office/_raw/

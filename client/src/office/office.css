@@ -1,0 +1,347 @@
+/**
+ * office.css — design tokens, pixel-rendering, room keyframes, and day/night
+ * tint for the cozy top-down office. See DESIGN-OFFICE.md §12 for why these
+ * tokens live here instead of tailwind.config.js. They are declared on :root
+ * (so global technically), but by convention only the `--of-*`-named tokens
+ * exist and only office components consume them — the Terminal/Phosphor pages
+ * keep rendering through the flat tailwind.config.js tokens and never read these.
+ *
+ * Motion is gated behind prefers-reduced-motion: when the user asks for less
+ * motion, every loop/one-shot collapses to a still frame.
+ */
+
+:root {
+  /* ── Room palette (DESIGN-OFFICE.md §3) ─────────────────────────────── */
+  --of-floor-line: #b98b52;
+  --of-wall: #efe6d6;
+  --of-wall-shade: #e6dac6;
+  --of-wall-line: #c9b48f;
+  --of-desk-wood: #7a5230;
+  --of-rug: #8fa87e;
+  --of-rug-line: #74905f;
+
+  /* status (mirrors STATUS_CONFIG — working/waiting/completed/error) */
+  --of-working: #e99b25;
+  --of-waiting: #f2c66a;
+  --of-completed: #6ea86a;
+  --of-error: #d1584f;
+
+  /* ink + paper */
+  --of-ink: #2c2722;
+  --of-ink-2: #4a3d2d;
+  --of-ink-3: #5a4a33;
+  --of-ink-4: #7a6a54;
+  --of-ink-5: #9a8b74;
+  --of-ink-6: #a3927a;
+  --of-paper: #efe6d6;
+  --of-paper-2: #e2d4bd;
+
+  /* Scoreboard-only ink (cream-on-walnut, higher contrast than --of-ink on
+     the dark board background) */
+  --of-board-heading: #e7d8bf;
+  --of-board-ink-muted: #b9a888;
+  --of-board-value: #f3ece0;
+
+  /* night overlay (see §7) */
+  --of-night-rgb: 28, 34, 51;
+
+  /* geometry — office-scoped only; the global Tailwind radius/shadow stay
+     flat/none everywhere else per DESIGN.md */
+  --of-radius-room: 14px;
+  --of-radius-panel: 10px;
+  --of-radius-chip: 6px;
+  --of-border-wood: rgba(122, 82, 48, 0.55);
+  --of-border-wood-soft: rgba(122, 82, 48, 0.24);
+  --of-shadow-room: 0 16px 44px rgba(30, 20, 8, 0.3);
+  --of-shadow-panel: 0 6px 18px rgba(20, 14, 4, 0.24);
+  --of-shadow-soft: 0 2px 7px rgba(20, 14, 4, 0.28);
+}
+
+.of-pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ── Shared room/board surfaces (named components, not ad hoc utilities) ─── */
+.of-room {
+  border-radius: var(--of-radius-room);
+  border: 2px solid var(--of-border-wood);
+  box-shadow: var(--of-shadow-room);
+  background-repeat: repeat;
+}
+
+.of-wall {
+  background-color: var(--of-wall);
+  border-bottom: 2px solid var(--of-wall-line);
+}
+
+/* ── The floor plane — framed on 3 sides by wall trim (the top wall band is
+   its own element above) so the room reads as an interior box, not a
+   floating slab (DESIGN-OFFICE.md §13 bug #5). The inset box-shadow is a
+   soft vignette that settles the eye on the furniture without a background
+   gradient (banned — see §12's "never do" list; box-shadow is not one). ── */
+.of-floor {
+  border-left: 14px solid var(--of-wall);
+  border-right: 14px solid var(--of-wall);
+  border-bottom: 16px solid var(--of-wall);
+  box-shadow: inset 0 0 46px rgba(30, 20, 8, 0.16);
+}
+
+/* A plain warm bar (not a sprite) under the workstation grid — always tiles
+   clean at any width, breaking up the floor plane per §13 bug #2. */
+.of-rug-bar {
+  height: 10px;
+  background-color: var(--of-rug);
+  border-top: 2px solid var(--of-rug-line);
+  border-bottom: 2px solid var(--of-rug-line);
+  opacity: 0.7;
+}
+
+/* Small-caps zone captions (Workstations / Break room / Meeting / Storage) —
+   the same label typography the scoreboard/notice board headings use. */
+.of-zone-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--of-ink-4);
+}
+
+/* A quiet furniture grouping — just enough structure (hairline + faint fill)
+   to read as a zone, never a floating card-on-gray. */
+.of-zone-panel {
+  border-radius: var(--of-radius-panel);
+  border: 1px solid var(--of-border-wood-soft);
+  background-color: rgba(239, 230, 214, 0.32);
+  padding: 12px 14px 14px;
+}
+
+/* Vacant (unoccupied) workstation: dimmed + slightly desaturated so it reads
+   as "ready, nobody's sitting here" rather than a broken/occupied desk. */
+.of-desk-vacant {
+  opacity: 0.5;
+  filter: grayscale(0.4);
+}
+
+.of-board {
+  border-radius: var(--of-radius-panel);
+  border: 2px solid var(--of-border-wood);
+  box-shadow: var(--of-shadow-panel);
+  position: relative;
+  /* Above Tabby's avatar/flyout (z-index 40/41 in tabby.css) so the floating
+     cat companion can never visually cover a panel's text (notice board,
+     scoreboard, toolbar, health tab) no matter where it rests or roams —
+     see DESIGN-OFFICE.md §13 bug #3. Still well below app modals (z-50/100). */
+  z-index: 42;
+}
+.of-board--dark {
+  background-color: rgba(44, 39, 34, 0.94);
+}
+.of-board--light {
+  background-color: rgba(239, 230, 214, 0.97);
+  border-color: var(--of-border-wood-soft);
+}
+
+/* Two small "mounting" dots so boards read as hung on the wall, not floating
+   cards — a cheap, deliberate detail rather than a shadow stack. */
+.of-mount::before,
+.of-mount::after {
+  content: "";
+  position: absolute;
+  top: -5px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: var(--of-border-wood);
+  box-shadow: var(--of-shadow-soft);
+}
+.of-mount::before {
+  left: 14px;
+}
+.of-mount::after {
+  right: 14px;
+}
+
+.of-tile {
+  border-radius: var(--of-radius-chip);
+}
+
+/* The bulletin board's sticky wrapper (Office.tsx) — `position: sticky`
+   unconditionally creates a stacking context, so it needs its own z-index
+   above Tabby's (40/41 in tabby.css) for `.of-board` to ever win the
+   comparison; see the `.of-board` z-index comment above. */
+.of-sticky-panel {
+  z-index: 42;
+}
+
+.of-bulletin-row:hover {
+  background-color: rgba(122, 82, 48, 0.1);
+}
+
+/* Custom tooltip replacing the native `title` attribute — see Desk.tsx.
+   CSS-only reveal (group-hover/focus) so it needs no JS state. */
+.of-tooltip {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  transform: translate(-50%, 2px);
+  min-width: 150px;
+  max-width: 196px;
+  padding: 7px 9px;
+  border-radius: var(--of-radius-chip);
+  border: 1px solid var(--of-border-wood);
+  background-color: var(--of-paper);
+  color: var(--of-ink);
+  box-shadow: var(--of-shadow-panel);
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 150ms ease-out,
+    transform 150ms ease-out;
+}
+.group:hover .of-tooltip,
+.group:focus-visible .of-tooltip,
+.group:focus-within .of-tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ── Character walk-cycle = "typing / working" ───────────────────────────── */
+.of-person {
+  background-repeat: no-repeat;
+}
+.of-person--working {
+  animation: of-walk 0.66s steps(3, jump-none) infinite;
+}
+@keyframes of-walk {
+  from {
+    background-position-y: var(--walk-from);
+  }
+  to {
+    background-position-y: var(--walk-to);
+  }
+}
+
+/* ── Monitor glow by status ──────────────────────────────────────────────── */
+.of-monitor {
+  transition: box-shadow 0.3s ease;
+}
+.of-monitor--working {
+  animation: of-glow 1.6s ease-in-out infinite;
+}
+@keyframes of-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 5px 1px rgba(233, 155, 37, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 12px 3px rgba(233, 155, 37, 0.85);
+  }
+}
+
+/* ── Overhead status bubbles / marks ─────────────────────────────────────── */
+.of-bubble {
+  animation: of-bubble 2.4s ease-in-out infinite;
+}
+@keyframes of-bubble {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+.of-fx--error {
+  animation: of-shake 0.5s ease-in-out infinite;
+}
+@keyframes of-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-2px);
+  }
+  75% {
+    transform: translateX(2px);
+  }
+}
+.of-fx--done {
+  animation: of-pop 0.45s ease-out both;
+}
+@keyframes of-pop {
+  0% {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Gentle idle sway for decor (plants). */
+.of-sway {
+  transform-origin: bottom center;
+  animation: of-sway 5s ease-in-out infinite;
+}
+@keyframes of-sway {
+  0%,
+  100% {
+    transform: rotate(-1.4deg);
+  }
+  50% {
+    transform: rotate(1.4deg);
+  }
+}
+
+/* ── Day / night ambient tint (cosmetic, pointer-events: none) ───────────────
+   A flat alpha scrim, not a mix-blend-mode multiply: blend modes render
+   inconsistently under some compositor paths (verified against a disabled-GPU
+   headless capture while building this), and a flat overlay is the simpler,
+   more universally reliable technique for the same "dim the room" effect. */
+.of-daynight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background-color 1.5s ease;
+  /* Sits above the floor/desks/furniture (z-2) so it dims them at night, but
+     BELOW Tabby (z-40/41) and the wall-mounted scoreboard (.of-board, z-42) —
+     the board reads as an illuminated display that stays legible after dark.
+     Deliberately not 40, so it never ties Tabby's z-index (paint-order lottery). */
+  z-index: 39;
+  border-radius: inherit;
+}
+.of-daynight--day {
+  background-color: transparent;
+}
+.of-daynight--golden {
+  background-color: rgba(200, 120, 44, 0.12);
+}
+.of-daynight--night {
+  /* A soft dusk, not a blackout — keep the room warm and legible after dark. */
+  background-color: rgba(var(--of-night-rgb), 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .of-person--working,
+  .of-monitor--working,
+  .of-bubble,
+  .of-fx--error,
+  .of-fx--done,
+  .of-sway {
+    animation: none !important;
+  }
+  .of-tooltip {
+    transition: none !important;
+  }
+}

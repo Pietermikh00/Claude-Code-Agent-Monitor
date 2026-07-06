@@ -398,6 +398,7 @@ vi.mock("../../lib/push", () => ({
 
 // Page components (imported after the mocks above; vi.mock is hoisted).
 import { Dashboard } from "../Dashboard";
+import { Office } from "../../office/Office";
 import { KanbanBoard } from "../KanbanBoard";
 import { Sessions } from "../Sessions";
 import { SessionDetail } from "../SessionDetail";
@@ -479,6 +480,9 @@ afterEach(() => {
 describe("screen snapshots", () => {
   it("Dashboard", async () => {
     await snapshot(<Dashboard />, "/");
+  });
+  it("Office", async () => {
+    await snapshot(<Office />, "/");
   });
   it("Kanban board", async () => {
     await snapshot(<KanbanBoard />, "/kanban");

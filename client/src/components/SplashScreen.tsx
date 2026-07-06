@@ -1,17 +1,20 @@
 /**
  * @file SplashScreen.tsx
- * @description Branding splash shown once per browser session on app load. A
- * dark-tech "constellation" overlay built around the node-graph brand mark:
- * a time-aware greeting, a bold (localized) tagline, and two subtexts reveal
- * in a staggered cascade. The tagline and the subtext pair are picked at
- * random (per mount) from localized pools in `splash.json`, so the copy is
- * fresh each session. The overlay holds for ~2.5s, then fades out and
- * unmounts. Clicking anywhere skips it; honors
+ * @description Branding splash shown once per browser session on app load —
+ * "opening the office" (DESIGN-OFFICE.md §9): a tiny pixel diorama (desk,
+ * seated Kenney character, a monitor that lights up amber once, Tabby
+ * already waiting) above a time-aware greeting, a bold (localized) tagline,
+ * and two subtexts. The tagline and the subtext pair are picked at random
+ * (per mount) from localized pools in `splash.json`, so the copy is fresh
+ * each session. The overlay holds ~1.4s after the entrance settles, then
+ * fades out and unmounts. Clicking anywhere skips it; honors
  * `prefers-reduced-motion`. CSS-only animations (no extra deps).
  * @author Son Nguyen <hoangson091104@gmail.com>
  */
 import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { characterStyle, objectStyle } from "../office/sprites";
+import { CatAvatar } from "./Tabby/CatAvatar";
 
 const SESSION_KEY = "splash-shown-v1";
 const HOLD_MS = 1400; // visible dwell after the entrance settles
@@ -39,6 +42,14 @@ export function SplashScreen() {
   const [exiting, setExiting] = useState(false);
   const exitTimer = useRef<number | null>(null);
   const doneTimer = useRef<number | null>(null);
+  // Static read at mount (the splash lives ~1.5s — no need for a live
+  // matchMedia listener); gates both the CSS entrance and the CatAvatar's
+  // own internal cursor-tracking/animation.
+  const [reducedMotion] = useState(
+    () =>
+      typeof window !== "undefined" &&
+      (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false)
+  );
 
   // Pick the tagline + subtext pair ONCE per mount from the localized pools.
   // Falls back to the singular keys if a locale ships no array. Must run as an
@@ -92,10 +103,12 @@ export function SplashScreen() {
       <style>{SPLASH_CSS}</style>
 
       <div className="splash-content">
-        {/* Brand mark - the node-graph hexagon, flat accent fill, no glow
-            (matches public/favicon.svg — see DESIGN.md → "Never do"). */}
+        {/* "Opening the office" — a tiny pixel moment (DESIGN-OFFICE.md §9):
+            the desk lamp/monitor lights up once, the cat's already stretched
+            out and waiting. Same Kenney sprites the room uses, not a new
+            asset. Reduced-motion collapses this straight to its lit state. */}
         <div className="splash-mark" aria-hidden="true">
-          <BrandMark />
+          <OfficeScene reducedMotion={reducedMotion} />
         </div>
 
         <div className="splash-greeting">
@@ -116,47 +129,22 @@ export function SplashScreen() {
   );
 }
 
-/** The hexagon node-graph brand mark — mirrors public/favicon.svg exactly:
- *  flat accent fill, ink connectors, no gradient/glow. */
-function BrandMark() {
+/** A tiny pixel diorama: one desk, one seated Kenney character, a monitor
+ *  that lights up amber once on entrance, and Tabby already curled up beside
+ *  the desk. Reuses the exact office sprites/tokens (sprites.ts) rather than
+ *  a bespoke splash asset — "opening the office" is literally this scene. */
+function OfficeScene({ reducedMotion }: { reducedMotion: boolean }) {
   return (
-    <svg viewBox="0 0 32 32" width="72" height="72" className="splash-svg">
-      <polygon points="16,2 28,9 28,23 16,30 4,23 4,9" fill="#e99b25" />
-      <circle cx="16" cy="16" r="3" fill="#0c0b0a" />
-      <line
-        x1="16"
-        y1="13"
-        x2="16"
-        y2="7"
-        stroke="#0c0b0a"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <line
-        x1="18.6"
-        y1="17.5"
-        x2="24"
-        y2="20.5"
-        stroke="#0c0b0a"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <line
-        x1="13.4"
-        y1="17.5"
-        x2="8"
-        y2="20.5"
-        stroke="#0c0b0a"
-        strokeWidth="1.5"
-        strokeLinecap="round"
-        opacity="0.85"
-      />
-      <circle cx="16" cy="6" r="1.8" fill="#0c0b0a" />
-      <circle cx="24.5" cy="21" r="1.8" fill="#0c0b0a" />
-      <circle cx="7.5" cy="21" r="1.8" fill="#0c0b0a" />
-    </svg>
+    <div className="splash-scene">
+      <div className="splash-desk-stage">
+        <div className="splash-person" style={characterStyle(2)} />
+        <div className="splash-desk" style={objectStyle("desk")} />
+        <div className="splash-monitor" />
+      </div>
+      <div className="splash-cat">
+        <CatAvatar mood="happy" reducedMotion={reducedMotion} size={40} />
+      </div>
+    </div>
   );
 }
 
@@ -189,9 +177,65 @@ const SPLASH_CSS = `
 }
 .splash-mark {
   display: inline-flex;
-  margin-bottom: 2rem;
+  margin-bottom: 1.75rem;
 }
-.splash-svg { display: block; }
+
+/* "Opening the office" pixel diorama — same geometry ratio Desk.tsx uses
+   (person top:4, desk overlaps its lower ~8px) so it reads as the same
+   room, just smaller. Self-contained: no dependency on office.css. */
+.splash-scene {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 16px;
+}
+.splash-desk-stage {
+  position: relative;
+  width: 96px;
+  height: 96px;
+}
+.splash-person,
+.splash-desk {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  position: absolute;
+}
+.splash-person {
+  left: 24px;
+  top: 4px;
+}
+.splash-desk {
+  left: 0;
+  bottom: 4px;
+}
+.splash-monitor {
+  position: absolute;
+  left: 33px;
+  top: 46px;
+  width: 30px;
+  height: 18px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.4);
+  background-color: #3a352c;
+  animation: splashMonitorOn 500ms ease-out 550ms both;
+}
+.splash-cat {
+  display: flex;
+  align-items: flex-end;
+  padding-bottom: 8px;
+  opacity: 0;
+  animation: splashRise 200ms ease-out 700ms forwards;
+}
+@keyframes splashMonitorOn {
+  from {
+    background-color: #3a352c;
+    box-shadow: none;
+  }
+  to {
+    background-color: #e99b25;
+    box-shadow: 0 0 8px 2px rgba(233, 155, 37, 0.55);
+  }
+}
 
 .splash-greeting {
   display: flex;
@@ -257,11 +301,17 @@ const SPLASH_CSS = `
 
 @media (prefers-reduced-motion: reduce) {
   .splash-root.splash-exit,
-  .splash-content {
+  .splash-content,
+  .splash-cat {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+  .splash-monitor {
+    animation: none !important;
+    background-color: #e99b25 !important;
+    box-shadow: 0 0 8px 2px rgba(233, 155, 37, 0.55) !important;
   }
 }
 `;
